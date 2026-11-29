@@ -16,7 +16,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `chore: add base requirements`
 - [x] **0.5** `django-admin startproject core .`
   → `feat: create django project core`
-- [ ] **0.6** `settings.py` exakt nach DA-README anpassen (dotenv, SECRET_KEY, ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS, django_rq, whitenoise, DB, CACHES, RQ_QUEUES, static/media)
+- [x] **0.6** `settings.py` exakt nach DA-README anpassen (dotenv, SECRET_KEY, ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS, django_rq, whitenoise, DB, CACHES, RQ_QUEUES, static/media)
   → `chore: configure settings per course template`
 - [ ] **0.7** `.env` lokal aus `.env.template` erstellen und befüllen, Mailtrap-Sandbox-Zugang anlegen *(kein Commit – .env ist ignoriert)*
 
