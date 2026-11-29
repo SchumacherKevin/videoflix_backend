@@ -1,0 +1,5 @@
+# Normalize line endings
+* text=auto
+
+# Shell scripts must use LF (Docker entrypoint)
+*.sh text eol=lf
