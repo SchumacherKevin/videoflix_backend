@@ -14,7 +14,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `docs: add project planning`
 - [x] **0.4** venv anlegen, DA-Pakete installieren, `requirements.txt` erzeugen
   → `chore: add base requirements`
-- [ ] **0.5** `django-admin startproject core .`
+- [x] **0.5** `django-admin startproject core .`
   → `feat: create django project core`
 - [ ] **0.6** `settings.py` exakt nach DA-README anpassen (dotenv, SECRET_KEY, ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS, django_rq, whitenoise, DB, CACHES, RQ_QUEUES, static/media)
   → `chore: configure settings per course template`
