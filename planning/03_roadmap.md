@@ -6,7 +6,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
 ---
 
 ## M0 – Repository-Grundlage
-- [ ] **0.1** `.gitignore` (`.env`, `venv/`, `__pycache__/`, `media/`, `static/`, `.coverage`, `htmlcov/`, `.pytest_cache/`) und `.gitattributes` (`*.sh text eol=lf`)
+- [x] **0.1** `.gitignore` (`.env`, `venv/`, `__pycache__/`, `media/`, `static/`, `.coverage`, `htmlcov/`, `.pytest_cache/`) und `.gitattributes` (`*.sh text eol=lf`)
   → `chore: add gitignore and gitattributes`
 - [ ] **0.2** Docker-Dateien aus `docs/` unverändert ins Backend-Root kopieren (`backend.Dockerfile`, `backend.entrypoint.sh`, `docker-compose.yml`, `.dockerignore`, `.env.template`)
   → `chore: add docker setup from course template`
