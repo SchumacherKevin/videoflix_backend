@@ -12,7 +12,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `chore: add docker setup from course template`
 - [x] **0.3** Planungsordner committen
   → `docs: add project planning`
-- [ ] **0.4** venv anlegen, DA-Pakete installieren, `requirements.txt` erzeugen
+- [x] **0.4** venv anlegen, DA-Pakete installieren, `requirements.txt` erzeugen
   → `chore: add base requirements`
 - [ ] **0.5** `django-admin startproject core .`
   → `feat: create django project core`
