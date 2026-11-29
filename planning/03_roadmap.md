@@ -8,9 +8,9 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
 ## M0 – Repository-Grundlage
 - [x] **0.1** `.gitignore` (`.env`, `venv/`, `__pycache__/`, `media/`, `static/`, `.coverage`, `htmlcov/`, `.pytest_cache/`) und `.gitattributes` (`*.sh text eol=lf`)
   → `chore: add gitignore and gitattributes`
-- [ ] **0.2** Docker-Dateien aus `docs/` unverändert ins Backend-Root kopieren (`backend.Dockerfile`, `backend.entrypoint.sh`, `docker-compose.yml`, `.dockerignore`, `.env.template`)
+- [x] **0.2** Docker-Dateien aus `docs/` unverändert ins Backend-Root kopieren (`backend.Dockerfile`, `backend.entrypoint.sh`, `docker-compose.yml`, `.dockerignore`, `.env.template`)
   → `chore: add docker setup from course template`
-- [ ] **0.3** Planungsordner committen
+- [x] **0.3** Planungsordner committen
   → `docs: add project planning`
 - [ ] **0.4** venv anlegen, DA-Pakete installieren, `requirements.txt` erzeugen
   → `chore: add base requirements`
