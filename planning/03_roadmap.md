@@ -32,7 +32,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
 ## M2 – Basis-Konfiguration
 - [x] **2.1** DRF, SimpleJWT, cors-headers installieren, `requirements.txt` aktualisieren, Apps eintragen
   → `chore: add drf, simplejwt and cors-headers`
-- [ ] **2.2** CORS (`CORS_ALLOWED_ORIGINS` aus Env, Credentials) + Middleware
+- [x] **2.2** CORS (`CORS_ALLOWED_ORIGINS` aus Env, Credentials) + Middleware
   → `chore: configure cors for frontend`
 - [ ] **2.3** `SIMPLE_JWT`-Settings (30 min / 1 Tag / keine Rotation), Blacklist-App, Cookie-Settings (`AUTH_COOKIE_SECURE`)
   → `chore: configure simplejwt and auth cookies`
