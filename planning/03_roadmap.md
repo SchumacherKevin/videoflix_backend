@@ -139,7 +139,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(video): clean up files on video delete`
 - [x] **7.9** `pre_save`: Datei ersetzt → alte Dateien löschen, neu verarbeiten
   → `feat(video): reprocess video when file is replaced`
-- [ ] **7.10** Tests Signals
+- [x] **7.10** Tests Signals
   → `test(video): cover video signals`
 - [ ] **7.11** Manuell: lizenzfreien Kurzclip (Pexels/Pixabay, < 1 min) im Admin hochladen, RQ-Log + Media-Volume prüfen *(kein Commit)*
 
