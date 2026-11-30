@@ -1,6 +1,7 @@
 """Tests for the video_app signal handlers."""
 
 import pytest
+from django.core.files.uploadedfile import SimpleUploadedFile
 
 from video_app.models import Video
 from video_app.tasks import PROCESSING_TIMEOUT, process_video
@@ -61,3 +62,32 @@ def test_deleting_video_without_processed_files_works(make_video, django_capture
     with django_capture_on_commit_callbacks(execute=True):
         video.delete()
     assert not Video.objects.exists()
+
+
+@pytest.mark.django_db
+def test_replacing_file_removes_old_files_and_reprocesses(
+        make_video, media_root, mock_enqueue, django_capture_on_commit_callbacks):
+    video = make_video()
+    hls_dir, thumbnail = create_processed_files(video, media_root)
+    old_original = media_root / video.video_file.name
+    video = Video.objects.get(pk=video.pk)
+    with django_capture_on_commit_callbacks(execute=True):
+        video.video_file = SimpleUploadedFile('new.mp4', b'new', content_type='video/mp4')
+        video.save()
+    video.refresh_from_db()
+    assert not old_original.exists() and not thumbnail.exists() and not hls_dir.exists()
+    assert (media_root / video.video_file.name).read_bytes() == b'new'
+    assert video.status == Video.Status.PENDING and not video.thumbnail
+    mock_enqueue.assert_called_once_with(process_video, video.pk, job_timeout=PROCESSING_TIMEOUT)
+
+
+@pytest.mark.django_db
+def test_changing_title_keeps_processed_files(make_video, media_root, mock_enqueue, django_capture_on_commit_callbacks):
+    video = make_video()
+    hls_dir, thumbnail = create_processed_files(video, media_root)
+    video = Video.objects.get(pk=video.pk)
+    with django_capture_on_commit_callbacks(execute=True):
+        video.title = 'Renamed'
+        video.save()
+    assert hls_dir.exists() and thumbnail.exists()
+    mock_enqueue.assert_not_called()
