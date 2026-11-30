@@ -95,7 +95,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `test(auth): cover logout`
 
 ## M5 – Passwort zurücksetzen (US4)
-- [ ] **5.1** Templates `password_reset.html`/`.txt` nach Designvorlage
+- [x] **5.1** Templates `password_reset.html`/`.txt` nach Designvorlage
   → `feat(auth): add password reset email templates`
 - [ ] **5.2** `send_password_reset_email` in `emails.py`
   → `feat(auth): add password reset email sender`
