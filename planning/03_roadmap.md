@@ -117,7 +117,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(video): add video model with processing status`
 - [x] **6.4** Video-Admin (list_display inkl. Status, Filter, readonly thumbnail/status)
   → `feat(video): register video in admin`
-- [ ] **6.5** Model-Tests
+- [x] **6.5** Model-Tests
   → `test(video): cover category and video models`
 
 ## M7 – HLS-Pipeline (Django RQ + FFmpeg)
