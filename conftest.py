@@ -1,0 +1,23 @@
+"""Shared pytest fixtures for all apps."""
+
+import pytest
+from rest_framework.test import APIClient
+
+TEST_EMAIL = 'test@example.com'
+TEST_PASSWORD = 'testpassword123'
+
+
+@pytest.fixture
+def api_client():
+    """Return an unauthenticated DRF test client."""
+    return APIClient()
+
+
+@pytest.fixture
+def user(django_user_model):
+    """Create and return an active user with known credentials."""
+    return django_user_model.objects.create_user(
+        username=TEST_EMAIL,
+        email=TEST_EMAIL,
+        password=TEST_PASSWORD,
+    )
