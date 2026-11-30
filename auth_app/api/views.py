@@ -4,12 +4,13 @@ from rest_framework import status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework_simplejwt.tokens import RefreshToken
 
 from auth_app.emails import enqueue_activation_email
 from auth_app.tokens import account_activation_token
-from auth_app.utils import activate_user, decode_uid_to_user, encode_uid
+from auth_app.utils import activate_user, decode_uid_to_user, encode_uid, set_auth_cookies
 
-from .serializers import RegistrationSerializer
+from .serializers import GENERIC_ERROR, LoginSerializer, RegistrationSerializer
 
 
 class RegisterView(APIView):
@@ -43,3 +44,21 @@ class ActivateView(APIView):
             return Response({'message': 'Activation failed.'}, status=status.HTTP_400_BAD_REQUEST)
         activate_user(user)
         return Response({'message': 'Account successfully activated.'}, status=status.HTTP_200_OK)
+
+
+class LoginView(APIView):
+    """Log a user in and store the JWT tokens in HttpOnly cookies."""
+
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        """Validate the credentials and set the access and refresh cookies."""
+        serializer = LoginSerializer(data=request.data, context={'request': request})
+        if not serializer.is_valid():
+            return Response({'detail': GENERIC_ERROR}, status=status.HTTP_400_BAD_REQUEST)
+        user = serializer.validated_data['user']
+        user_data = {'id': user.id, 'username': user.email}
+        response = Response({'detail': 'Login successful', 'user': user_data}, status=status.HTTP_200_OK)
+        set_auth_cookies(response, RefreshToken.for_user(user))
+        return response
