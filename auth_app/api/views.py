@@ -7,7 +7,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from auth_app.emails import enqueue_activation_email
+from auth_app.emails import enqueue_activation_email, request_password_reset
 from auth_app.tokens import account_activation_token
 from auth_app.utils import (
     activate_user,
@@ -20,9 +20,10 @@ from auth_app.utils import (
     set_auth_cookies,
 )
 
-from .serializers import GENERIC_ERROR, LoginSerializer, RegistrationSerializer
+from .serializers import GENERIC_ERROR, LoginSerializer, PasswordResetSerializer, RegistrationSerializer
 
 REFRESH_TOKEN_MISSING = {'detail': 'Refresh token missing.'}
+PASSWORD_RESET_MESSAGE = 'An email has been sent to reset your password.'
 LOGOUT_MESSAGE = 'Logout successful! All tokens will be deleted. Refresh token is now invalid.'
 
 
@@ -111,3 +112,18 @@ class LogoutView(APIView):
         response = Response({'detail': LOGOUT_MESSAGE}, status=status.HTTP_200_OK)
         delete_auth_cookies(response)
         return response
+
+
+class PasswordResetView(APIView):
+    """Request a password reset email without revealing whether the account exists."""
+
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        """Queue the reset email for active users and always answer the same way."""
+        serializer = PasswordResetSerializer(data=request.data)
+        if not serializer.is_valid():
+            return Response({'detail': GENERIC_ERROR}, status=status.HTTP_400_BAD_REQUEST)
+        request_password_reset(serializer.validated_data['email'])
+        return Response({'detail': PASSWORD_RESET_MESSAGE}, status=status.HTTP_200_OK)

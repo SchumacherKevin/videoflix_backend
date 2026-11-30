@@ -7,11 +7,12 @@ from pathlib import Path
 import django_rq
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.contrib.auth.tokens import default_token_generator
 from django.core.mail import EmailMultiAlternatives
 from django.db import transaction
 from django.template.loader import render_to_string
 
-from .utils import ACTIVATION_PAGE, PASSWORD_RESET_PAGE, build_frontend_link
+from .utils import ACTIVATION_PAGE, PASSWORD_RESET_PAGE, build_frontend_link, encode_uid
 
 LOGO_PATH = Path(__file__).resolve().parent / 'assets' / 'logo.png'
 LOGO_CID = 'logo'
@@ -81,3 +82,16 @@ def enqueue_password_reset_email(user_id, uidb64, token):
     """Queue the password reset email once the current transaction is committed."""
     job = partial(django_rq.enqueue, send_password_reset_email, user_id, uidb64, token)
     transaction.on_commit(job)
+
+
+def request_password_reset(email):
+    """Queue a reset email if an active user owns the address.
+
+    Returns whether an email was queued; callers must not reveal this.
+    """
+    user = get_user_model().objects.filter(email__iexact=email, is_active=True).first()
+    if user is None:
+        return False
+    token = default_token_generator.make_token(user)
+    enqueue_password_reset_email(user.pk, encode_uid(user), token)
+    return True

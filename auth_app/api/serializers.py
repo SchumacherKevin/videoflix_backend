@@ -71,3 +71,13 @@ class LoginSerializer(serializers.Serializer):
             raise serializers.ValidationError(GENERIC_ERROR)
         attrs['user'] = user
         return attrs
+
+
+class PasswordResetSerializer(serializers.Serializer):
+    """Validate the email address of a password reset request."""
+
+    email = generic_field(serializers.EmailField)
+
+    def validate_email(self, value):
+        """Normalize the email address."""
+        return value.strip().lower()

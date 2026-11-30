@@ -99,7 +99,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(auth): add password reset email templates`
 - [x] **5.2** `send_password_reset_email` in `emails.py`
   → `feat(auth): add password reset email sender`
-- [ ] **5.3** `PasswordResetSerializer` + `PasswordResetView` + URL (immer 200)
+- [x] **5.3** `PasswordResetSerializer` + `PasswordResetView` + URL (immer 200)
   → `feat(auth): add password reset request endpoint`
 - [ ] **5.4** Tests Reset-Request (aktiv / inaktiv / unbekannt → gleiche Response, Mail nur bei aktiv)
   → `test(auth): cover password reset request`
