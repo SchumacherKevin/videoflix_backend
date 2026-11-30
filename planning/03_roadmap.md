@@ -23,7 +23,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
 ## M1 – Custom User (vor dem ersten `migrate`!)
 - [x] **1.1** App `auth_app` anlegen, in `INSTALLED_APPS` eintragen, `api/`-Paket mit leeren Modulen
   → `feat(auth): add auth_app skeleton`
-- [ ] **1.2** `CustomUser(AbstractUser)` mit `email` unique, `AUTH_USER_MODEL`, Migration erzeugen
+- [x] **1.2** `CustomUser(AbstractUser)` mit `email` unique, `AUTH_USER_MODEL`, Migration erzeugen
   → `feat(auth): add custom user model`
 - [ ] **1.3** User im Admin registrieren (`UserAdmin`-Basis)
   → `feat(auth): register custom user in admin`
