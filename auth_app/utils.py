@@ -35,3 +35,39 @@ def activate_user(user):
     """Mark the user account as active."""
     user.is_active = True
     user.save(update_fields=['is_active'])
+
+
+def _set_token_cookie(response, name, token, lifetime):
+    """Store a token in an HttpOnly cookie that expires with the token."""
+    response.set_cookie(
+        name,
+        str(token),
+        max_age=int(lifetime.total_seconds()),
+        httponly=True,
+        secure=settings.AUTH_COOKIE_SECURE,
+        samesite=settings.AUTH_COOKIE_SAMESITE,
+    )
+
+
+def set_access_cookie(response, access_token):
+    """Store the JWT access token in its HttpOnly cookie."""
+    lifetime = settings.SIMPLE_JWT['ACCESS_TOKEN_LIFETIME']
+    _set_token_cookie(response, settings.ACCESS_TOKEN_COOKIE_NAME, access_token, lifetime)
+
+
+def set_refresh_cookie(response, refresh_token):
+    """Store the JWT refresh token in its HttpOnly cookie."""
+    lifetime = settings.SIMPLE_JWT['REFRESH_TOKEN_LIFETIME']
+    _set_token_cookie(response, settings.REFRESH_TOKEN_COOKIE_NAME, refresh_token, lifetime)
+
+
+def set_auth_cookies(response, refresh_token):
+    """Store a refresh token and its derived access token as cookies."""
+    set_access_cookie(response, refresh_token.access_token)
+    set_refresh_cookie(response, refresh_token)
+
+
+def delete_auth_cookies(response):
+    """Remove both JWT cookies from the client."""
+    for name in (settings.ACCESS_TOKEN_COOKIE_NAME, settings.REFRESH_TOKEN_COOKIE_NAME):
+        response.delete_cookie(name, samesite=settings.AUTH_COOKIE_SAMESITE)

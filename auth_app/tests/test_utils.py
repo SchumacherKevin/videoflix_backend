@@ -1,6 +1,8 @@
 """Tests for the auth_app helper functions."""
 
 import pytest
+from rest_framework.response import Response
+from rest_framework_simplejwt.tokens import RefreshToken
 
 from auth_app.models import CustomUser
 from auth_app.utils import (
@@ -8,7 +10,10 @@ from auth_app.utils import (
     activate_user,
     build_frontend_link,
     decode_uid_to_user,
+    delete_auth_cookies,
     encode_uid,
+    set_access_cookie,
+    set_auth_cookies,
 )
 
 
@@ -46,3 +51,38 @@ def test_activate_user_sets_account_active(django_user_model):
     activate_user(inactive)
     inactive.refresh_from_db()
     assert inactive.is_active
+
+
+@pytest.fixture
+def refresh_token(user):
+    """Return a refresh token for the active test user."""
+    return RefreshToken.for_user(user)
+
+
+@pytest.mark.django_db
+def test_set_auth_cookies_sets_httponly_cookies(refresh_token):
+    response = Response()
+    set_auth_cookies(response, refresh_token)
+    access, refresh = response.cookies['access_token'], response.cookies['refresh_token']
+    assert refresh.value == str(refresh_token)
+    assert access.value and access.value != refresh.value
+    assert access['httponly'] and refresh['httponly']
+    assert access['samesite'] == refresh['samesite'] == 'Lax'
+    assert (access['max-age'], refresh['max-age']) == (1800, 86400)
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize('secure', [True, False])
+def test_cookie_secure_flag_follows_settings(settings, refresh_token, secure):
+    settings.AUTH_COOKIE_SECURE = secure
+    response = Response()
+    set_access_cookie(response, refresh_token.access_token)
+    assert bool(response.cookies['access_token']['secure']) is secure
+
+
+def test_delete_auth_cookies_expires_both_cookies():
+    response = Response()
+    delete_auth_cookies(response)
+    for name in ('access_token', 'refresh_token'):
+        assert response.cookies[name].value == ''
+        assert response.cookies[name]['max-age'] == 0

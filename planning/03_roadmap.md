@@ -77,7 +77,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
 ## M4 – Login, Refresh, Logout (US2, US3)
 - [x] **4.1** `authentication.py`: `CookieJWTAuthentication`, in `REST_FRAMEWORK` als Default
   → `feat(auth): authenticate requests via access token cookie`
-- [ ] **4.2** `utils.py`: `set_auth_cookies`, `set_access_cookie`, `delete_auth_cookies` (+ Tests)
+- [x] **4.2** `utils.py`: `set_auth_cookies`, `set_access_cookie`, `delete_auth_cookies` (+ Tests)
   → `feat(auth): add auth cookie helpers`
 - [ ] **4.3** `LoginSerializer` (E-Mail/Passwort, inaktiv → allgemeiner Fehler)
   → `feat(auth): add login serializer`
