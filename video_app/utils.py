@@ -6,6 +6,16 @@ from django.conf import settings
 
 RESOLUTIONS = {'480p': 480, '720p': 720, '1080p': 1080}
 PLAYLIST_NAME = 'index.m3u8'
+SEGMENT_PATTERN = '%03d.ts'
+HLS_ENCODING_OPTIONS = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-c:a', 'aac', '-b:a', '128k']
+SEGMENT_SECONDS = 6
+# Keyframes at every segment boundary, otherwise HLS can only cut every ~10 s.
+HLS_OUTPUT_OPTIONS = [
+    '-force_key_frames', f'expr:gte(t,n_forced*{SEGMENT_SECONDS})',
+    '-hls_time', str(SEGMENT_SECONDS),
+    '-hls_playlist_type', 'vod',
+]
+THUMBNAIL_OPTIONS = ['-frames:v', '1', '-vf', 'scale=640:-2']
 
 
 def get_hls_dir(video_id):
@@ -26,3 +36,25 @@ def get_playlist_path(video_id, resolution):
 def get_segment_path(video_id, resolution, segment):
     """Return the path of a single HLS segment of one rendition."""
     return get_resolution_dir(video_id, resolution) / segment
+
+
+def build_hls_command(source_path, output_dir, height):
+    """Return the FFmpeg command that converts a video into one HLS rendition."""
+    output_dir = Path(output_dir)
+    return [
+        'ffmpeg', '-y', '-i', str(source_path),
+        '-vf', f'scale=-2:{height}',
+        *HLS_ENCODING_OPTIONS,
+        *HLS_OUTPUT_OPTIONS,
+        '-hls_segment_filename', str(output_dir / SEGMENT_PATTERN),
+        str(output_dir / PLAYLIST_NAME),
+    ]
+
+
+def build_thumbnail_command(source_path, thumbnail_path, seek_seconds=1):
+    """Return the FFmpeg command that grabs one frame as JPEG thumbnail."""
+    return [
+        'ffmpeg', '-y', '-ss', str(seek_seconds), '-i', str(source_path),
+        *THUMBNAIL_OPTIONS,
+        str(thumbnail_path),
+    ]
