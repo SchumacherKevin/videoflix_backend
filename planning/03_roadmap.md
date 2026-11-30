@@ -56,7 +56,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(auth): add uid and frontend link helpers`
 - [x] **3.3** `RegistrationSerializer` (Duplikat, Passwortgleichheit, Validatoren, allgemeine Fehler)
   → `feat(auth): add registration serializer`
-- [ ] **3.4** Tests Serializer
+- [x] **3.4** Tests Serializer
   → `test(auth): cover registration serializer`
 - [ ] **3.5a** `Logo.svg` → `auth_app/assets/logo.png` konvertieren, Helfer `attach_inline_logo(message)` in `emails.py`
   → `feat(auth): add inline logo for emails`
