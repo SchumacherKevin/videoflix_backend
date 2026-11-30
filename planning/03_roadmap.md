@@ -38,7 +38,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `chore: configure simplejwt and auth cookies`
 - [x] **2.3b** Passwort-Validatoren auf Mindestlänge 8 reduzieren, `PASSWORD_RESET_TIMEOUT = 3600`, `ACTIVATION_TOKEN_TIMEOUT`
   → `chore: configure password rules and token timeouts`
-- [ ] **2.4** E-Mail-Settings aus Env, `FRONTEND_URL`; `.env.template` um neue Variablen ergänzen
+- [x] **2.4** E-Mail-Settings aus Env, `FRONTEND_URL`; `.env.template` um neue Variablen ergänzen
   → `chore: configure email and frontend url settings`
 - [ ] **2.5** `core/urls.py`: `api/`-Include für `auth_app`
   → `chore: wire api urls`

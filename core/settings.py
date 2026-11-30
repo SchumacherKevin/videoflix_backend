@@ -181,3 +181,14 @@ ACCESS_TOKEN_COOKIE_NAME = 'access_token'
 REFRESH_TOKEN_COOKIE_NAME = 'refresh_token'
 AUTH_COOKIE_SECURE = os.getenv('AUTH_COOKIE_SECURE', default='False').lower() == 'true'
 AUTH_COOKIE_SAMESITE = 'Lax'
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = os.getenv('EMAIL_HOST', default='smtp.example.com')
+EMAIL_PORT = int(os.getenv('EMAIL_PORT', default=587))
+EMAIL_HOST_USER = os.getenv('EMAIL_HOST_USER', default='')
+EMAIL_HOST_PASSWORD = os.getenv('EMAIL_HOST_PASSWORD', default='')
+EMAIL_USE_TLS = os.getenv('EMAIL_USE_TLS', default='True').lower() == 'true'
+EMAIL_USE_SSL = os.getenv('EMAIL_USE_SSL', default='False').lower() == 'true'
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', default=EMAIL_HOST_USER)
+
+FRONTEND_URL = os.getenv('FRONTEND_URL', default='http://127.0.0.1:5500').rstrip('/')
