@@ -9,6 +9,7 @@ import pytest
 
 from video_app.models import Video
 from video_app.tasks import convert_to_hls, generate_thumbnail, process_video
+from video_app.utils import run_ffmpeg
 
 RUN_PATH = 'video_app.utils.subprocess.run'
 requires_ffmpeg = pytest.mark.skipif(shutil.which('ffmpeg') is None, reason='ffmpeg not installed')
@@ -23,6 +24,26 @@ def fake_ffmpeg(output_on_calls=(1,)):
         if len(calls) in output_on_calls:
             Path(command[-1]).write_bytes(b'jpg')
     return run
+
+
+def record_status_during(video_id, statuses):
+    """Return a step replacement that records the video status while it runs."""
+    def step(*args):
+        statuses.append(Video.objects.get(pk=video_id).status)
+    return step
+
+
+@pytest.fixture
+def real_video(make_video, tmp_path):
+    """Return a saved video whose file is a real 3 second clip with audio."""
+    clip = tmp_path / 'clip.mp4'
+    subprocess.run([
+        'ffmpeg', '-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc=duration=3:size=640x360',
+        '-f', 'lavfi', '-i', 'sine=duration=3', '-shortest', '-pix_fmt', 'yuv420p', str(clip),
+    ], check=True)
+    video = make_video()
+    shutil.copy(clip, video.video_file.path)
+    return video
 
 
 @pytest.mark.django_db
@@ -53,19 +74,6 @@ def test_generate_thumbnail_raises_when_ffmpeg_fails(make_video):
         with pytest.raises(subprocess.CalledProcessError):
             generate_thumbnail(video.pk)
     assert not Video.objects.get(pk=video.pk).thumbnail
-
-
-@pytest.fixture
-def real_video(make_video, tmp_path):
-    """Return a saved video whose file is a real 3 second clip with audio."""
-    clip = tmp_path / 'clip.mp4'
-    subprocess.run([
-        'ffmpeg', '-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc=duration=3:size=640x360',
-        '-f', 'lavfi', '-i', 'sine=duration=3', '-shortest', '-pix_fmt', 'yuv420p', str(clip),
-    ], check=True)
-    video = make_video()
-    shutil.copy(clip, video.video_file.path)
-    return video
 
 
 @requires_ffmpeg
@@ -100,13 +108,6 @@ def test_convert_to_hls_with_real_ffmpeg(real_video, media_root):
     output_dir = media_root / 'videos' / 'hls' / str(real_video.pk) / '480p'
     assert (output_dir / 'index.m3u8').is_file()
     assert (output_dir / '000.ts').is_file()
-
-
-def record_status_during(video_id, statuses):
-    """Return a step replacement that records the video status while it runs."""
-    def step(*args):
-        statuses.append(Video.objects.get(pk=video_id).status)
-    return step
 
 
 @pytest.mark.django_db
@@ -145,3 +146,9 @@ def test_process_video_with_real_ffmpeg(real_video, media_root):
     assert real_video.thumbnail.name == f'videos/thumbnails/{real_video.pk}.jpg'
     for resolution in ('480p', '720p', '1080p'):
         assert (media_root / 'videos' / 'hls' / str(real_video.pk) / resolution / 'index.m3u8').is_file()
+
+
+def test_run_ffmpeg_checks_exit_code_and_captures_output():
+    with patch(RUN_PATH) as run:
+        run_ffmpeg(['ffmpeg', '-version'])
+    run.assert_called_once_with(['ffmpeg', '-version'], check=True, capture_output=True)

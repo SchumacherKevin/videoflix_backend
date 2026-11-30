@@ -131,7 +131,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(video): add hls conversion task`
 - [x] **7.5** `tasks.py`: `process_video(video_id)` mit Statuswechseln + Fehlerbehandlung/Logging
   → `feat(video): orchestrate video processing with status`
-- [ ] **7.6** Tests Tasks (`subprocess.run` gemockt)
+- [x] **7.6** Tests Tasks (`subprocess.run` gemockt)
   → `test(video): cover processing tasks`
 - [ ] **7.7** `signals.py` + `apps.ready()`: Enqueue bei Neuanlage (`on_commit`, `job_timeout`)
   → `feat(video): enqueue processing after upload`
