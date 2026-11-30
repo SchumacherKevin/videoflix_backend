@@ -7,6 +7,15 @@ TEST_EMAIL = 'test@example.com'
 TEST_PASSWORD = 'testpassword123'
 
 
+@pytest.fixture(autouse=True)
+def plain_static_storage(settings):
+    """Avoid the WhiteNoise manifest in tests, where collectstatic never ran."""
+    settings.STORAGES = {
+        **settings.STORAGES,
+        'staticfiles': {'BACKEND': 'django.contrib.staticfiles.storage.StaticFilesStorage'},
+    }
+
+
 @pytest.fixture
 def api_client():
     """Return an unauthenticated DRF test client."""
