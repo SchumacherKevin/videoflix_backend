@@ -21,7 +21,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
 - [ ] **0.7** `.env` lokal aus `.env.template` erstellen und befüllen, Mailtrap-Sandbox-Zugang anlegen *(kein Commit – .env ist ignoriert)*
 
 ## M1 – Custom User (vor dem ersten `migrate`!)
-- [ ] **1.1** App `auth_app` anlegen, in `INSTALLED_APPS` eintragen, `api/`-Paket mit leeren Modulen
+- [x] **1.1** App `auth_app` anlegen, in `INSTALLED_APPS` eintragen, `api/`-Paket mit leeren Modulen
   → `feat(auth): add auth_app skeleton`
 - [ ] **1.2** `CustomUser(AbstractUser)` mit `email` unique, `AUTH_USER_MODEL`, Migration erzeugen
   → `feat(auth): add custom user model`
