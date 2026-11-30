@@ -1,5 +1,7 @@
 """Shared fixtures for the video_app tests."""
 
+from unittest.mock import patch
+
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 
@@ -11,6 +13,13 @@ def media_root(settings, tmp_path):
     """Store uploaded files in a temporary directory instead of the project."""
     settings.MEDIA_ROOT = tmp_path
     return tmp_path
+
+
+@pytest.fixture(autouse=True)
+def mock_enqueue():
+    """Replace the RQ queue so tests never need a running Redis server."""
+    with patch('video_app.tasks.django_rq.enqueue') as enqueue:
+        yield enqueue
 
 
 @pytest.fixture

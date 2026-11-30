@@ -1,6 +1,10 @@
 """Background jobs (Django RQ) of the video pipeline."""
 
 import logging
+from functools import partial
+
+import django_rq
+from django.db import transaction
 
 from .models import Video
 from .utils import (
@@ -14,6 +18,9 @@ from .utils import (
 )
 
 logger = logging.getLogger(__name__)
+
+# Converting long videos to three resolutions can exceed the RQ default of 900 s.
+PROCESSING_TIMEOUT = 3600
 
 
 def generate_thumbnail(video_id):
@@ -58,3 +65,9 @@ def process_video(video_id):
         logger.exception('Processing failed for video %s', video_id)
         raise
     set_video_status(video_id, Video.Status.READY)
+
+
+def enqueue_video_processing(video_id):
+    """Queue the processing job once the current transaction is committed."""
+    job = partial(django_rq.enqueue, process_video, video_id, job_timeout=PROCESSING_TIMEOUT)
+    transaction.on_commit(job)

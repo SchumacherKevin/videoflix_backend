@@ -133,7 +133,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(video): orchestrate video processing with status`
 - [x] **7.6** Tests Tasks (`subprocess.run` gemockt)
   → `test(video): cover processing tasks`
-- [ ] **7.7** `signals.py` + `apps.ready()`: Enqueue bei Neuanlage (`on_commit`, `job_timeout`)
+- [x] **7.7** `signals.py` + `apps.ready()`: Enqueue bei Neuanlage (`on_commit`, `job_timeout`)
   → `feat(video): enqueue processing after upload`
 - [ ] **7.8** `utils.py`: `delete_video_files` + `post_delete`-Signal
   → `feat(video): clean up files on video delete`
