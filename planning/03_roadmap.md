@@ -121,7 +121,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `test(video): cover category and video models`
 
 ## M7 – HLS-Pipeline (Django RQ + FFmpeg)
-- [ ] **7.1** `utils.py`: Konstanten (`RESOLUTIONS`), Pfad-Helfer `get_hls_dir`, `get_playlist_path`, `get_segment_path` (+ Tests)
+- [x] **7.1** `utils.py`: Konstanten (`RESOLUTIONS`), Pfad-Helfer `get_hls_dir`, `get_playlist_path`, `get_segment_path` (+ Tests)
   → `feat(video): add hls path helpers`
 - [ ] **7.2** `utils.py`: `build_hls_command`, `build_thumbnail_command` (+ Tests)
   → `feat(video): add ffmpeg command builders`
