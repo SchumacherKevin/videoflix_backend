@@ -12,6 +12,7 @@ from auth_app.utils import (
     decode_uid_to_user,
     delete_auth_cookies,
     encode_uid,
+    get_access_token_from_refresh,
     set_access_cookie,
     set_auth_cookies,
 )
@@ -86,3 +87,14 @@ def test_delete_auth_cookies_expires_both_cookies():
     for name in ('access_token', 'refresh_token'):
         assert response.cookies[name].value == ''
         assert response.cookies[name]['max-age'] == 0
+
+
+@pytest.mark.django_db
+def test_get_access_token_from_refresh_returns_access_token(refresh_token):
+    access_token = get_access_token_from_refresh(str(refresh_token))
+    assert access_token['token_type'] == 'access'
+
+
+@pytest.mark.django_db
+def test_get_access_token_from_refresh_rejects_invalid_token():
+    assert get_access_token_from_refresh('not-a-token') is None

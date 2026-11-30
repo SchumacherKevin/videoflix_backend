@@ -87,7 +87,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `test(auth): cover login endpoint`
 - [x] **4.6** `CookieTokenRefreshView` + URL (400/401/200)
   → `feat(auth): add cookie based token refresh endpoint`
-- [ ] **4.7** Tests Refresh
+- [x] **4.7** Tests Refresh
   → `test(auth): cover token refresh`
 - [ ] **4.8** `LogoutView` + URL (Blacklist, Cookies löschen, 400 ohne Cookie)
   → `feat(auth): add logout endpoint with token blacklist`
