@@ -4,6 +4,7 @@ from video_app.utils import (
     RESOLUTIONS,
     build_hls_command,
     build_thumbnail_command,
+    delete_stored_file,
     get_hls_dir,
     get_playlist_path,
     get_resolution_dir,
@@ -53,3 +54,16 @@ def test_build_hls_command_forces_keyframes_at_segment_boundaries(tmp_path):
     command = build_hls_command('in.mp4', tmp_path, 480)
     assert command[command.index('-force_key_frames') + 1] == 'expr:gte(t,n_forced*6)'
     assert command[command.index('-hls_time') + 1] == '6'
+
+
+def test_delete_stored_file_removes_existing_file(media_root):
+    stored = media_root / 'videos' / 'originals' / 'clip.mp4'
+    stored.parent.mkdir(parents=True)
+    stored.write_bytes(b'data')
+    delete_stored_file('videos/originals/clip.mp4')
+    assert not stored.exists()
+
+
+def test_delete_stored_file_ignores_missing_or_empty_names():
+    delete_stored_file('videos/originals/missing.mp4')
+    delete_stored_file('')

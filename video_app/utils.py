@@ -1,9 +1,11 @@
 """Helper functions for the HLS video pipeline."""
 
+import shutil
 import subprocess
 from pathlib import Path
 
 from django.conf import settings
+from django.core.files.storage import default_storage
 
 RESOLUTIONS = {'480p': 480, '720p': 720, '1080p': 1080}
 PLAYLIST_NAME = 'index.m3u8'
@@ -83,3 +85,16 @@ def create_thumbnail_file(source_path, thumbnail_path):
     run_ffmpeg(build_thumbnail_command(source_path, thumbnail_path))
     if not Path(thumbnail_path).exists():
         run_ffmpeg(build_thumbnail_command(source_path, thumbnail_path, seek_seconds=0))
+
+
+def delete_stored_file(name):
+    """Delete a file from the media storage if it exists."""
+    if name and default_storage.exists(name):
+        default_storage.delete(name)
+
+
+def delete_video_files(video_id, file_names):
+    """Remove the HLS renditions and the given stored files of a video."""
+    shutil.rmtree(get_hls_dir(video_id), ignore_errors=True)
+    for name in file_names:
+        delete_stored_file(name)

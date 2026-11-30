@@ -135,7 +135,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `test(video): cover processing tasks`
 - [x] **7.7** `signals.py` + `apps.ready()`: Enqueue bei Neuanlage (`on_commit`, `job_timeout`)
   → `feat(video): enqueue processing after upload`
-- [ ] **7.8** `utils.py`: `delete_video_files` + `post_delete`-Signal
+- [x] **7.8** `utils.py`: `delete_video_files` + `post_delete`-Signal
   → `feat(video): clean up files on video delete`
 - [ ] **7.9** `pre_save`: Datei ersetzt → alte Dateien löschen, neu verarbeiten
   → `feat(video): reprocess video when file is replaced`
