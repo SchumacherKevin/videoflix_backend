@@ -75,7 +75,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
 - [ ] **3.11** Manuell: Registrierung im Frontend, Mail in Mailtrap prüfen (Design, Logo, mobil), Link aktiviert *(kein Commit)*
 
 ## M4 – Login, Refresh, Logout (US2, US3)
-- [ ] **4.1** `authentication.py`: `CookieJWTAuthentication`, in `REST_FRAMEWORK` als Default
+- [x] **4.1** `authentication.py`: `CookieJWTAuthentication`, in `REST_FRAMEWORK` als Default
   → `feat(auth): authenticate requests via access token cookie`
 - [ ] **4.2** `utils.py`: `set_auth_cookies`, `set_access_cookie`, `delete_auth_cookies` (+ Tests)
   → `feat(auth): add auth cookie helpers`
