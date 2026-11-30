@@ -144,7 +144,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
 - [ ] **7.11** Manuell: lizenzfreien Kurzclip (Pexels/Pixabay, < 1 min) im Admin hochladen, RQ-Log + Media-Volume prüfen *(kein Commit)*
 
 ## M8 – Video-API (US5, US6)
-- [ ] **8.1** `VideoListSerializer` (`thumbnail_url` absolut, `category` als Name)
+- [x] **8.1** `VideoListSerializer` (`thumbnail_url` absolut, `category` als Name)
   → `feat(video): add video list serializer`
 - [ ] **8.2** `VideoListView` + URL (nur `ready`, `-created_at`, `select_related`)
   → `feat(video): add video list endpoint`
