@@ -42,7 +42,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `chore: configure email and frontend url settings`
 - [x] **2.5** `core/urls.py`: `api/`-Include für `auth_app`
   → `chore: wire api urls`
-- [ ] **2.5b** Media-Route über `serve()` unabhängig von DEBUG (nur Thumbnails freigeben)
+- [x] **2.5b** Media-Route über `serve()` unabhängig von DEBUG (nur Thumbnails freigeben)
   → `feat: serve thumbnails independent of debug mode`
 - [ ] **2.6** pytest einrichten (`pytest.ini`, `conftest.py` mit `api_client`- und `user`-Fixtures), Smoke-Test
   → `test: set up pytest with django`
