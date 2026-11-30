@@ -25,7 +25,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(auth): add auth_app skeleton`
 - [x] **1.2** `CustomUser(AbstractUser)` mit `email` unique, `AUTH_USER_MODEL`, Migration erzeugen
   → `feat(auth): add custom user model`
-- [ ] **1.3** User im Admin registrieren (`UserAdmin`-Basis)
+- [x] **1.3** User im Admin registrieren (`UserAdmin`-Basis)
   → `feat(auth): register custom user in admin`
 - [ ] **1.4** Erster Start `docker compose up --build`, Admin-Login testen *(kein Commit, ggf. Fix-Commit)*
 
