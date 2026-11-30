@@ -113,7 +113,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(video): add video_app skeleton`
 - [x] **6.2** `Category`-Model + Admin + Migration
   → `feat(video): add category model`
-- [ ] **6.3** Pillow installieren, `Video`-Model (Status-Choices, Ordering) + Migration
+- [x] **6.3** Pillow installieren, `Video`-Model (Status-Choices, Ordering) + Migration
   → `feat(video): add video model with processing status`
 - [ ] **6.4** Video-Admin (list_display inkl. Status, Filter, readonly thumbnail/status)
   → `feat(video): register video in admin`
