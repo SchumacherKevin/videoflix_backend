@@ -30,7 +30,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
 - [ ] **1.4** Erster Start `docker compose up --build`, Admin-Login testen *(kein Commit, ggf. Fix-Commit)*
 
 ## M2 – Basis-Konfiguration
-- [ ] **2.1** DRF, SimpleJWT, cors-headers installieren, `requirements.txt` aktualisieren, Apps eintragen
+- [x] **2.1** DRF, SimpleJWT, cors-headers installieren, `requirements.txt` aktualisieren, Apps eintragen
   → `chore: add drf, simplejwt and cors-headers`
 - [ ] **2.2** CORS (`CORS_ALLOWED_ORIGINS` aus Env, Credentials) + Middleware
   → `chore: configure cors for frontend`
