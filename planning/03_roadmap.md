@@ -34,7 +34,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `chore: add drf, simplejwt and cors-headers`
 - [x] **2.2** CORS (`CORS_ALLOWED_ORIGINS` aus Env, Credentials) + Middleware
   → `chore: configure cors for frontend`
-- [ ] **2.3** `SIMPLE_JWT`-Settings (30 min / 1 Tag / keine Rotation), Blacklist-App, Cookie-Settings (`AUTH_COOKIE_SECURE`)
+- [x] **2.3** `SIMPLE_JWT`-Settings (30 min / 1 Tag / keine Rotation), Blacklist-App, Cookie-Settings (`AUTH_COOKIE_SECURE`)
   → `chore: configure simplejwt and auth cookies`
 - [ ] **2.3b** Passwort-Validatoren auf Mindestlänge 8 reduzieren, `PASSWORD_RESET_TIMEOUT = 3600`, `ACTIVATION_TOKEN_TIMEOUT`
   → `chore: configure password rules and token timeouts`
