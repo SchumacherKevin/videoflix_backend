@@ -109,7 +109,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `test(auth): cover password reset confirm`
 
 ## M6 – Video-Models
-- [ ] **6.1** App `video_app` anlegen, eintragen, `api/`-Paket, URL-Include
+- [x] **6.1** App `video_app` anlegen, eintragen, `api/`-Paket, URL-Include
   → `feat(video): add video_app skeleton`
 - [ ] **6.2** `Category`-Model + Admin + Migration
   → `feat(video): add category model`
