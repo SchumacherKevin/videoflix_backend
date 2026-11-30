@@ -50,7 +50,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `chore: add flake8 config`
 
 ## M3 – Registrierung & Aktivierung (US1)
-- [ ] **3.1** `tokens.py`: `AccountActivationTokenGenerator` mit `is_active` im Hash und eigenem 3-Tage-Timeout (+ Tests inkl. Ablauf)
+- [x] **3.1** `tokens.py`: `AccountActivationTokenGenerator` mit `is_active` im Hash und eigenem 3-Tage-Timeout (+ Tests inkl. Ablauf)
   → `feat(auth): add one-time activation token generator`
 - [ ] **3.2** `utils.py`: `encode_uid`, `decode_uid_to_user`, `build_frontend_link` (+ Tests)
   → `feat(auth): add uid and frontend link helpers`

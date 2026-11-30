@@ -79,7 +79,7 @@ media/videos/hls/<id>/<res>/000.ts, 001.ts, …
 4. Response 201 mit `user` und `token`.
 5. `GET /api/activate/<uidb64>/<token>/` → User finden, Token prüfen, `is_active = True` → 200, sonst 400.
 - `AccountActivationTokenGenerator(PasswordResetTokenGenerator)` mischt `is_active` in den Hash → Link ist nur einmal gültig.
-- Gültigkeit: Aktivierung 3 Tage, Reset 1 Stunde. `PASSWORD_RESET_TIMEOUT = 3600` gilt für den Standard-Generator; der Aktivierungs-Generator bekommt ein eigenes Timeout (`ACTIVATION_TOKEN_TIMEOUT = 259200`). **In Schritt 3.1 prüfen**, ob die installierte Django-Version dafür ein Klassenattribut (`timeout`) anbietet oder `check_token` überschrieben werden muss.
+- Gültigkeit: Aktivierung 3 Tage, Reset 1 Stunde. `PASSWORD_RESET_TIMEOUT = 3600` gilt für den Standard-Generator; der Aktivierungs-Generator bekommt ein eigenes Timeout (`ACTIVATION_TOKEN_TIMEOUT = 259200`). Befund (Django 5.2): `check_token` liest fest `settings.PASSWORD_RESET_TIMEOUT` → `AccountActivationTokenGenerator` überschreibt `check_token` (aufgeteilt in `_parse_timestamp`, `_has_valid_signature`, `_is_expired`) und prüft gegen `ACTIVATION_TOKEN_TIMEOUT`.
 
 ### Login / Cookies / Refresh / Logout
 - `CookieJWTAuthentication(JWTAuthentication)`: liest `request.COOKIES["access_token"]`, validiert über SimpleJWT. Als einzige `DEFAULT_AUTHENTICATION_CLASSES` (keine SessionAuth → kein CSRF-Zwang).
