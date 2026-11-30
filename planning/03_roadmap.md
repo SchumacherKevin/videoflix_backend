@@ -68,7 +68,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(auth): add register endpoint`
 - [x] **3.8** Tests Register-View (Enqueue gemockt) + Mail-Rendering
   → `test(auth): cover register endpoint and activation email`
-- [ ] **3.9** `ActivateView` + URL (200/400)
+- [x] **3.9** `ActivateView` + URL (200/400)
   → `feat(auth): add account activation endpoint`
 - [ ] **3.10** Tests Aktivierung (gültig, ungültig, zweimal benutzt)
   → `test(auth): cover account activation`

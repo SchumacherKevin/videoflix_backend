@@ -29,3 +29,9 @@ def build_frontend_link(page_path, uidb64, token):
     """Build an absolute frontend link carrying uid and token as query."""
     query = urlencode({'uid': uidb64, 'token': token})
     return f'{settings.FRONTEND_URL}/{page_path.lstrip("/")}?{query}'
+
+
+def activate_user(user):
+    """Mark the user account as active."""
+    user.is_active = True
+    user.save(update_fields=['is_active'])
