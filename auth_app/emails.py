@@ -11,7 +11,7 @@ from django.core.mail import EmailMultiAlternatives
 from django.db import transaction
 from django.template.loader import render_to_string
 
-from .utils import ACTIVATION_PAGE, build_frontend_link
+from .utils import ACTIVATION_PAGE, PASSWORD_RESET_PAGE, build_frontend_link
 
 LOGO_PATH = Path(__file__).resolve().parent / 'assets' / 'logo.png'
 LOGO_CID = 'logo'
@@ -42,9 +42,14 @@ def get_user_name(user):
     return user.email.split('@')[0]
 
 
+def load_user(user_id):
+    """Return the user with the given id, or None if it no longer exists."""
+    return get_user_model().objects.filter(pk=user_id).first()
+
+
 def send_activation_email(user_id, uidb64, token):
     """Send the account activation email to the given user (RQ job)."""
-    user = get_user_model().objects.filter(pk=user_id).first()
+    user = load_user(user_id)
     if user is None:
         return
     context = {
@@ -57,4 +62,22 @@ def send_activation_email(user_id, uidb64, token):
 def enqueue_activation_email(user_id, uidb64, token):
     """Queue the activation email once the current transaction is committed."""
     job = partial(django_rq.enqueue, send_activation_email, user_id, uidb64, token)
+    transaction.on_commit(job)
+
+
+def send_password_reset_email(user_id, uidb64, token):
+    """Send the password reset email to the given user (RQ job)."""
+    user = load_user(user_id)
+    if user is None:
+        return
+    context = {
+        'user_name': get_user_name(user),
+        'reset_link': build_frontend_link(PASSWORD_RESET_PAGE, uidb64, token),
+    }
+    build_email('Reset your Password', 'password_reset', context, user.email).send()
+
+
+def enqueue_password_reset_email(user_id, uidb64, token):
+    """Queue the password reset email once the current transaction is committed."""
+    job = partial(django_rq.enqueue, send_password_reset_email, user_id, uidb64, token)
     transaction.on_commit(job)
