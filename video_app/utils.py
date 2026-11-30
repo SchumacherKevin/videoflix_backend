@@ -1,5 +1,6 @@
 """Helper functions for the HLS video pipeline."""
 
+import subprocess
 from pathlib import Path
 
 from django.conf import settings
@@ -15,6 +16,7 @@ HLS_OUTPUT_OPTIONS = [
     '-hls_time', str(SEGMENT_SECONDS),
     '-hls_playlist_type', 'vod',
 ]
+THUMBNAIL_DIR = 'videos/thumbnails'
 THUMBNAIL_OPTIONS = ['-frames:v', '1', '-vf', 'scale=640:-2']
 
 
@@ -58,3 +60,26 @@ def build_thumbnail_command(source_path, thumbnail_path, seek_seconds=1):
         *THUMBNAIL_OPTIONS,
         str(thumbnail_path),
     ]
+
+
+def get_thumbnail_name(video_id):
+    """Return the storage name of a video thumbnail relative to MEDIA_ROOT."""
+    return f'{THUMBNAIL_DIR}/{video_id}.jpg'
+
+
+def get_thumbnail_path(video_id):
+    """Return the absolute file path of a video thumbnail."""
+    return Path(settings.MEDIA_ROOT) / get_thumbnail_name(video_id)
+
+
+def run_ffmpeg(command):
+    """Run an FFmpeg command and raise CalledProcessError on failure."""
+    subprocess.run(command, check=True, capture_output=True)
+
+
+def create_thumbnail_file(source_path, thumbnail_path):
+    """Grab a frame at 1 s, falling back to the first frame for very short videos."""
+    Path(thumbnail_path).parent.mkdir(parents=True, exist_ok=True)
+    run_ffmpeg(build_thumbnail_command(source_path, thumbnail_path))
+    if not Path(thumbnail_path).exists():
+        run_ffmpeg(build_thumbnail_command(source_path, thumbnail_path, seek_seconds=0))
