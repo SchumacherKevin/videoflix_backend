@@ -70,7 +70,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `test(auth): cover register endpoint and activation email`
 - [x] **3.9** `ActivateView` + URL (200/400)
   → `feat(auth): add account activation endpoint`
-- [ ] **3.10** Tests Aktivierung (gültig, ungültig, zweimal benutzt)
+- [x] **3.10** Tests Aktivierung (gültig, ungültig, zweimal benutzt)
   → `test(auth): cover account activation`
 - [ ] **3.11** Manuell: Registrierung im Frontend, Mail in Mailtrap prüfen (Design, Logo, mobil), Link aktiviert *(kein Commit)*
 
