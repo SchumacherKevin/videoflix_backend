@@ -1,11 +1,14 @@
 """Building and sending the transactional emails of the auth_app."""
 
 from email.mime.image import MIMEImage
+from functools import partial
 from pathlib import Path
 
+import django_rq
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.mail import EmailMultiAlternatives
+from django.db import transaction
 from django.template.loader import render_to_string
 
 from .utils import ACTIVATION_PAGE, build_frontend_link
@@ -49,3 +52,9 @@ def send_activation_email(user_id, uidb64, token):
         'activation_link': build_frontend_link(ACTIVATION_PAGE, uidb64, token),
     }
     build_email('Confirm your email', 'activation', context, user.email).send()
+
+
+def enqueue_activation_email(user_id, uidb64, token):
+    """Queue the activation email once the current transaction is committed."""
+    job = partial(django_rq.enqueue, send_activation_email, user_id, uidb64, token)
+    transaction.on_commit(job)

@@ -64,7 +64,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(auth): add activation email templates`
 - [x] **3.6** `emails.py`: `send_activation_email(user_id, uidb64, token)` (render + `EmailMultiAlternatives`)
   → `feat(auth): add activation email sender`
-- [ ] **3.7** `RegisterView` + URL, Enqueue per RQ nach Commit, 201-Response
+- [x] **3.7** `RegisterView` + URL, Enqueue per RQ nach Commit, 201-Response
   → `feat(auth): add register endpoint`
 - [ ] **3.8** Tests Register-View (Enqueue gemockt) + Mail-Rendering
   → `test(auth): cover register endpoint and activation email`
