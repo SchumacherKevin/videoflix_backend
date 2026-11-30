@@ -1,8 +1,9 @@
 """Tests for the registration serializer."""
 
 import pytest
+from rest_framework.exceptions import ValidationError
 
-from auth_app.api.serializers import GENERIC_ERROR, RegistrationSerializer
+from auth_app.api.serializers import GENERIC_ERROR, RegistrationSerializer, validate_matching_passwords
 from conftest import TEST_EMAIL
 
 VALID_PASSWORD = 'securepassword'
@@ -79,3 +80,13 @@ def test_invalid_input_returns_generic_error(overrides):
 @pytest.mark.django_db
 def test_missing_fields_return_generic_error():
     assert_only_generic_errors({})
+
+
+@pytest.mark.parametrize('password, confirmation', [('securepassword', 'different1'), ('short', 'short')])
+def test_validate_matching_passwords_rejects_invalid_pairs(password, confirmation):
+    with pytest.raises(ValidationError):
+        validate_matching_passwords(password, confirmation)
+
+
+def test_validate_matching_passwords_accepts_valid_pair():
+    validate_matching_passwords('securepassword', 'securepassword')

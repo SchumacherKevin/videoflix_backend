@@ -1,6 +1,7 @@
 """Tests for the auth_app helper functions."""
 
 import pytest
+from django.contrib.auth.tokens import default_token_generator
 from rest_framework.response import Response
 from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken
 from rest_framework_simplejwt.tokens import RefreshToken
@@ -15,6 +16,8 @@ from auth_app.utils import (
     delete_auth_cookies,
     encode_uid,
     get_access_token_from_refresh,
+    get_user_for_reset_link,
+    reset_user_password,
     set_access_cookie,
     set_auth_cookies,
 )
@@ -111,3 +114,17 @@ def test_blacklist_refresh_token_blacklists_valid_token(refresh_token):
 @pytest.mark.django_db
 def test_blacklist_refresh_token_ignores_invalid_token():
     assert blacklist_refresh_token('not-a-token') is False
+
+
+@pytest.mark.django_db
+def test_get_user_for_reset_link_checks_token(user):
+    uidb64 = encode_uid(user)
+    assert get_user_for_reset_link(uidb64, default_token_generator.make_token(user)) == user
+    assert get_user_for_reset_link(uidb64, 'abc-123') is None
+
+
+@pytest.mark.django_db
+def test_reset_user_password_stores_new_password(user):
+    reset_user_password(user, 'brandnewpassword')
+    user.refresh_from_db()
+    assert user.check_password('brandnewpassword')
