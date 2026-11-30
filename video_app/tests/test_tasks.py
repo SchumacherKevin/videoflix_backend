@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pytest
 
 from video_app.models import Video
-from video_app.tasks import generate_thumbnail
+from video_app.tasks import convert_to_hls, generate_thumbnail
 
 RUN_PATH = 'video_app.utils.subprocess.run'
 requires_ffmpeg = pytest.mark.skipif(shutil.which('ffmpeg') is None, reason='ffmpeg not installed')
@@ -55,13 +55,48 @@ def test_generate_thumbnail_raises_when_ffmpeg_fails(make_video):
     assert not Video.objects.get(pk=video.pk).thumbnail
 
 
-@requires_ffmpeg
-@pytest.mark.django_db
-def test_generate_thumbnail_with_real_ffmpeg(make_video, media_root, tmp_path):
+@pytest.fixture
+def real_video(make_video, tmp_path):
+    """Return a saved video whose file is a real 3 second clip with audio."""
     clip = tmp_path / 'clip.mp4'
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc=duration=2:size=320x240',
-                    '-pix_fmt', 'yuv420p', str(clip)], check=True)
+    subprocess.run([
+        'ffmpeg', '-loglevel', 'error', '-f', 'lavfi', '-i', 'testsrc=duration=3:size=640x360',
+        '-f', 'lavfi', '-i', 'sine=duration=3', '-shortest', '-pix_fmt', 'yuv420p', str(clip),
+    ], check=True)
     video = make_video()
     shutil.copy(clip, video.video_file.path)
-    generate_thumbnail(video.pk)
-    assert (media_root / f'videos/thumbnails/{video.pk}.jpg').stat().st_size > 0
+    return video
+
+
+@requires_ffmpeg
+@pytest.mark.django_db
+def test_generate_thumbnail_with_real_ffmpeg(real_video, media_root):
+    generate_thumbnail(real_video.pk)
+    assert (media_root / f'videos/thumbnails/{real_video.pk}.jpg').stat().st_size > 0
+
+
+@pytest.mark.django_db
+def test_convert_to_hls_runs_ffmpeg_into_resolution_dir(make_video, media_root):
+    video = make_video()
+    with patch(RUN_PATH) as run:
+        convert_to_hls(video.pk, '720p')
+    output_dir = media_root / 'videos' / 'hls' / str(video.pk) / '720p'
+    command = run.call_args.args[0]
+    assert output_dir.is_dir()
+    assert 'scale=-2:720' in command
+    assert command[-1] == str(output_dir / 'index.m3u8')
+
+
+@pytest.mark.django_db
+def test_convert_to_hls_rejects_unknown_resolution(make_video):
+    with patch(RUN_PATH), pytest.raises(KeyError):
+        convert_to_hls(make_video().pk, '4k')
+
+
+@requires_ffmpeg
+@pytest.mark.django_db
+def test_convert_to_hls_with_real_ffmpeg(real_video, media_root):
+    convert_to_hls(real_video.pk, '480p')
+    output_dir = media_root / 'videos' / 'hls' / str(real_video.pk) / '480p'
+    assert (output_dir / 'index.m3u8').is_file()
+    assert (output_dir / '000.ts').is_file()

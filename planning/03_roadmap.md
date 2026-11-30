@@ -127,7 +127,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(video): add ffmpeg command builders`
 - [x] **7.3** `tasks.py`: `generate_thumbnail(video_id)`
   → `feat(video): add thumbnail generation task`
-- [ ] **7.4** `tasks.py`: `convert_to_hls(video_id, resolution)`
+- [x] **7.4** `tasks.py`: `convert_to_hls(video_id, resolution)`
   → `feat(video): add hls conversion task`
 - [ ] **7.5** `tasks.py`: `process_video(video_id)` mit Statuswechseln + Fehlerbehandlung/Logging
   → `feat(video): orchestrate video processing with status`
