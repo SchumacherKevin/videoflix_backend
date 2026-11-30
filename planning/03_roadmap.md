@@ -40,7 +40,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `chore: configure password rules and token timeouts`
 - [x] **2.4** E-Mail-Settings aus Env, `FRONTEND_URL`; `.env.template` um neue Variablen ergänzen
   → `chore: configure email and frontend url settings`
-- [ ] **2.5** `core/urls.py`: `api/`-Include für `auth_app`
+- [x] **2.5** `core/urls.py`: `api/`-Include für `auth_app`
   → `chore: wire api urls`
 - [ ] **2.5b** Media-Route über `serve()` unabhängig von DEBUG (nur Thumbnails freigeben)
   → `feat: serve thumbnails independent of debug mode`
