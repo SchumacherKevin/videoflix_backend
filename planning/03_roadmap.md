@@ -101,7 +101,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(auth): add password reset email sender`
 - [x] **5.3** `PasswordResetSerializer` + `PasswordResetView` + URL (immer 200)
   → `feat(auth): add password reset request endpoint`
-- [ ] **5.4** Tests Reset-Request (aktiv / inaktiv / unbekannt → gleiche Response, Mail nur bei aktiv)
+- [x] **5.4** Tests Reset-Request (aktiv / inaktiv / unbekannt → gleiche Response, Mail nur bei aktiv)
   → `test(auth): cover password reset request`
 - [ ] **5.5** `PasswordConfirmSerializer` + `PasswordConfirmView` + URL
   → `feat(auth): add password reset confirm endpoint`
