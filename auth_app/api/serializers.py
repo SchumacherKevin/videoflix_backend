@@ -19,6 +19,16 @@ def generic_field(field_class, **kwargs):
     return field_class(error_messages=GENERIC_FIELD_ERRORS, **kwargs)
 
 
+def validate_matching_passwords(password, confirmation):
+    """Raise the generic error unless both passwords match and are valid."""
+    if password != confirmation:
+        raise serializers.ValidationError(GENERIC_ERROR)
+    try:
+        validate_password(password)
+    except DjangoValidationError:
+        raise serializers.ValidationError(GENERIC_ERROR)
+
+
 class RegistrationSerializer(serializers.Serializer):
     """Validate registration data and create an inactive user."""
 
@@ -35,12 +45,7 @@ class RegistrationSerializer(serializers.Serializer):
 
     def validate(self, attrs):
         """Ensure both passwords match and satisfy the password rules."""
-        if attrs['password'] != attrs['confirmed_password']:
-            raise serializers.ValidationError(GENERIC_ERROR)
-        try:
-            validate_password(attrs['password'])
-        except DjangoValidationError:
-            raise serializers.ValidationError(GENERIC_ERROR)
+        validate_matching_passwords(attrs['password'], attrs['confirmed_password'])
         return attrs
 
     def create(self, validated_data):
@@ -81,3 +86,15 @@ class PasswordResetSerializer(serializers.Serializer):
     def validate_email(self, value):
         """Normalize the email address."""
         return value.strip().lower()
+
+
+class PasswordConfirmSerializer(serializers.Serializer):
+    """Validate the new password of a password reset."""
+
+    new_password = generic_field(serializers.CharField, write_only=True)
+    confirm_password = generic_field(serializers.CharField, write_only=True)
+
+    def validate(self, attrs):
+        """Ensure both passwords match and satisfy the password rules."""
+        validate_matching_passwords(attrs['new_password'], attrs['confirm_password'])
+        return attrs

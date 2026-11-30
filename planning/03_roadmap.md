@@ -103,7 +103,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(auth): add password reset request endpoint`
 - [x] **5.4** Tests Reset-Request (aktiv / inaktiv / unbekannt → gleiche Response, Mail nur bei aktiv)
   → `test(auth): cover password reset request`
-- [ ] **5.5** `PasswordConfirmSerializer` + `PasswordConfirmView` + URL
+- [x] **5.5** `PasswordConfirmSerializer` + `PasswordConfirmView` + URL
   → `feat(auth): add password reset confirm endpoint`
 - [ ] **5.6** Tests Confirm (ok, Mismatch, < 8 Zeichen, ungültiger Token, Token nach 1 h abgelaufen, Token nach Nutzung ungültig, Login mit neuem Passwort)
   → `test(auth): cover password reset confirm`

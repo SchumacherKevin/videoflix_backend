@@ -4,6 +4,7 @@ from urllib.parse import urlencode
 
 from django.conf import settings
 from django.contrib.auth import get_user_model
+from django.contrib.auth.tokens import default_token_generator
 from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
 from rest_framework_simplejwt.exceptions import TokenError
@@ -90,3 +91,17 @@ def blacklist_refresh_token(raw_refresh_token):
     except TokenError:
         return False
     return True
+
+
+def get_user_for_reset_link(uidb64, token):
+    """Return the user of a valid password reset link, otherwise None."""
+    user = decode_uid_to_user(uidb64)
+    if user is None or not default_token_generator.check_token(user, token):
+        return None
+    return user
+
+
+def reset_user_password(user, password):
+    """Store a new password for the user."""
+    user.set_password(password)
+    user.save(update_fields=['password'])

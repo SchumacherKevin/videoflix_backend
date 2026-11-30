@@ -16,14 +16,23 @@ from auth_app.utils import (
     delete_auth_cookies,
     encode_uid,
     get_access_token_from_refresh,
+    get_user_for_reset_link,
+    reset_user_password,
     set_access_cookie,
     set_auth_cookies,
 )
 
-from .serializers import GENERIC_ERROR, LoginSerializer, PasswordResetSerializer, RegistrationSerializer
+from .serializers import (
+    GENERIC_ERROR,
+    LoginSerializer,
+    PasswordConfirmSerializer,
+    PasswordResetSerializer,
+    RegistrationSerializer,
+)
 
 REFRESH_TOKEN_MISSING = {'detail': 'Refresh token missing.'}
 PASSWORD_RESET_MESSAGE = 'An email has been sent to reset your password.'
+INVALID_RESET_LINK = {'detail': 'Invalid or expired reset link.'}
 LOGOUT_MESSAGE = 'Logout successful! All tokens will be deleted. Refresh token is now invalid.'
 
 
@@ -127,3 +136,21 @@ class PasswordResetView(APIView):
             return Response({'detail': GENERIC_ERROR}, status=status.HTTP_400_BAD_REQUEST)
         request_password_reset(serializer.validated_data['email'])
         return Response({'detail': PASSWORD_RESET_MESSAGE}, status=status.HTTP_200_OK)
+
+
+class PasswordConfirmView(APIView):
+    """Set a new password with the uid and token from the reset email."""
+
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def post(self, request, uidb64, token):
+        """Validate the reset link and the new password, then store it."""
+        user = get_user_for_reset_link(uidb64, token)
+        if user is None:
+            return Response(INVALID_RESET_LINK, status=status.HTTP_400_BAD_REQUEST)
+        serializer = PasswordConfirmSerializer(data=request.data)
+        if not serializer.is_valid():
+            return Response({'detail': GENERIC_ERROR}, status=status.HTTP_400_BAD_REQUEST)
+        reset_user_password(user, serializer.validated_data['new_password'])
+        return Response({'detail': 'Your Password has been successfully reset.'}, status=status.HTTP_200_OK)
