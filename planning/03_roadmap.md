@@ -111,7 +111,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
 ## M6 – Video-Models
 - [x] **6.1** App `video_app` anlegen, eintragen, `api/`-Paket, URL-Include
   → `feat(video): add video_app skeleton`
-- [ ] **6.2** `Category`-Model + Admin + Migration
+- [x] **6.2** `Category`-Model + Admin + Migration
   → `feat(video): add category model`
 - [ ] **6.3** Pillow installieren, `Video`-Model (Status-Choices, Ordering) + Migration
   → `feat(video): add video model with processing status`
