@@ -146,7 +146,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
 ## M8 – Video-API (US5, US6)
 - [x] **8.1** `VideoListSerializer` (`thumbnail_url` absolut, `category` als Name)
   → `feat(video): add video list serializer`
-- [ ] **8.2** `VideoListView` + URL (nur `ready`, `-created_at`, `select_related`)
+- [x] **8.2** `VideoListView` + URL (nur `ready`, `-created_at`, `select_related`)
   → `feat(video): add video list endpoint`
 - [ ] **8.3** Tests Liste (401 ohne Cookie, Filter, Reihenfolge, Felder)
   → `test(video): cover video list endpoint`
