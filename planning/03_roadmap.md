@@ -148,7 +148,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(video): add video list serializer`
 - [x] **8.2** `VideoListView` + URL (nur `ready`, `-created_at`, `select_related`)
   → `feat(video): add video list endpoint`
-- [ ] **8.3** Tests Liste (401 ohne Cookie, Filter, Reihenfolge, Felder)
+- [x] **8.3** Tests Liste (401 ohne Cookie, Filter, Reihenfolge, Felder)
   → `test(video): cover video list endpoint`
 - [ ] **8.4** `HlsPlaylistView` + URL (Validierung, Content-Type, 404)
   → `feat(video): add hls playlist endpoint`
