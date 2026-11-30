@@ -60,7 +60,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `test(auth): cover registration serializer`
 - [x] **3.5a** `Logo.svg` → `auth_app/assets/logo.png` konvertieren, Helfer `attach_inline_logo(message)` in `emails.py`
   → `feat(auth): add inline logo for emails`
-- [ ] **3.5** E-Mail-Templates `activation.html`/`.txt` nach Designvorlage (inline CSS, responsive)
+- [x] **3.5** E-Mail-Templates `activation.html`/`.txt` nach Designvorlage (inline CSS, responsive)
   → `feat(auth): add activation email templates`
 - [ ] **3.6** `emails.py`: `send_activation_email(user_id, uidb64, token)` (render + `EmailMultiAlternatives`)
   → `feat(auth): add activation email sender`
