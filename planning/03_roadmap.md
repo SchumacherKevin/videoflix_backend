@@ -66,7 +66,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(auth): add activation email sender`
 - [x] **3.7** `RegisterView` + URL, Enqueue per RQ nach Commit, 201-Response
   → `feat(auth): add register endpoint`
-- [ ] **3.8** Tests Register-View (Enqueue gemockt) + Mail-Rendering
+- [x] **3.8** Tests Register-View (Enqueue gemockt) + Mail-Rendering
   → `test(auth): cover register endpoint and activation email`
 - [ ] **3.9** `ActivateView` + URL (200/400)
   → `feat(auth): add account activation endpoint`
