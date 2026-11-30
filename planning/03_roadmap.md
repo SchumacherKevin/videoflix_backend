@@ -54,7 +54,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(auth): add one-time activation token generator`
 - [x] **3.2** `utils.py`: `encode_uid`, `decode_uid_to_user`, `build_frontend_link` (+ Tests)
   → `feat(auth): add uid and frontend link helpers`
-- [ ] **3.3** `RegistrationSerializer` (Duplikat, Passwortgleichheit, Validatoren, allgemeine Fehler)
+- [x] **3.3** `RegistrationSerializer` (Duplikat, Passwortgleichheit, Validatoren, allgemeine Fehler)
   → `feat(auth): add registration serializer`
 - [ ] **3.4** Tests Serializer
   → `test(auth): cover registration serializer`
