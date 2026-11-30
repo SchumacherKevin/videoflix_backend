@@ -129,7 +129,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(video): add thumbnail generation task`
 - [x] **7.4** `tasks.py`: `convert_to_hls(video_id, resolution)`
   → `feat(video): add hls conversion task`
-- [ ] **7.5** `tasks.py`: `process_video(video_id)` mit Statuswechseln + Fehlerbehandlung/Logging
+- [x] **7.5** `tasks.py`: `process_video(video_id)` mit Statuswechseln + Fehlerbehandlung/Logging
   → `feat(video): orchestrate video processing with status`
 - [ ] **7.6** Tests Tasks (`subprocess.run` gemockt)
   → `test(video): cover processing tasks`

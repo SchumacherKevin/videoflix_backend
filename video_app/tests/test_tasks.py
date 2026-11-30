@@ -8,7 +8,7 @@ from unittest.mock import patch
 import pytest
 
 from video_app.models import Video
-from video_app.tasks import convert_to_hls, generate_thumbnail
+from video_app.tasks import convert_to_hls, generate_thumbnail, process_video
 
 RUN_PATH = 'video_app.utils.subprocess.run'
 requires_ffmpeg = pytest.mark.skipif(shutil.which('ffmpeg') is None, reason='ffmpeg not installed')
@@ -100,3 +100,48 @@ def test_convert_to_hls_with_real_ffmpeg(real_video, media_root):
     output_dir = media_root / 'videos' / 'hls' / str(real_video.pk) / '480p'
     assert (output_dir / 'index.m3u8').is_file()
     assert (output_dir / '000.ts').is_file()
+
+
+def record_status_during(video_id, statuses):
+    """Return a step replacement that records the video status while it runs."""
+    def step(*args):
+        statuses.append(Video.objects.get(pk=video_id).status)
+    return step
+
+
+@pytest.mark.django_db
+def test_process_video_runs_all_steps_and_marks_ready(make_video):
+    video, statuses = make_video(), []
+    with patch('video_app.tasks.generate_thumbnail', side_effect=record_status_during(video.pk, statuses)), \
+            patch('video_app.tasks.convert_to_hls') as convert:
+        process_video(video.pk)
+    assert statuses == [Video.Status.PROCESSING]
+    assert [call.args[1] for call in convert.call_args_list] == ['480p', '720p', '1080p']
+    assert Video.objects.get(pk=video.pk).status == Video.Status.READY
+
+
+@pytest.mark.django_db
+def test_process_video_marks_failed_and_reraises(make_video):
+    video = make_video()
+    with patch('video_app.tasks.generate_thumbnail'), \
+            patch('video_app.tasks.convert_to_hls', side_effect=subprocess.CalledProcessError(1, 'ffmpeg')):
+        with pytest.raises(subprocess.CalledProcessError):
+            process_video(video.pk)
+    assert Video.objects.get(pk=video.pk).status == Video.Status.FAILED
+
+
+@pytest.mark.django_db
+def test_process_video_ignores_deleted_video():
+    process_video(999)
+    assert not Video.objects.filter(pk=999).exists()
+
+
+@requires_ffmpeg
+@pytest.mark.django_db
+def test_process_video_with_real_ffmpeg(real_video, media_root):
+    process_video(real_video.pk)
+    real_video.refresh_from_db()
+    assert real_video.status == Video.Status.READY
+    assert real_video.thumbnail.name == f'videos/thumbnails/{real_video.pk}.jpg'
+    for resolution in ('480p', '720p', '1080p'):
+        assert (media_root / 'videos' / 'hls' / str(real_video.pk) / resolution / 'index.m3u8').is_file()

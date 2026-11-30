@@ -31,3 +31,30 @@ def convert_to_hls(video_id, resolution):
     output_dir.mkdir(parents=True, exist_ok=True)
     run_ffmpeg(build_hls_command(video.video_file.path, output_dir, RESOLUTIONS[resolution]))
     logger.info('HLS %s created for video %s', resolution, video_id)
+
+
+def set_video_status(video_id, status):
+    """Store a new processing status without triggering model signals."""
+    Video.objects.filter(pk=video_id).update(status=status)
+
+
+def run_processing_steps(video_id):
+    """Create the thumbnail and all HLS renditions of a video."""
+    generate_thumbnail(video_id)
+    for resolution in RESOLUTIONS:
+        convert_to_hls(video_id, resolution)
+
+
+def process_video(video_id):
+    """RQ job: process an uploaded video and keep its status up to date."""
+    set_video_status(video_id, Video.Status.PROCESSING)
+    try:
+        run_processing_steps(video_id)
+    except Video.DoesNotExist:
+        logger.warning('Video %s was deleted during processing', video_id)
+        return
+    except Exception:
+        set_video_status(video_id, Video.Status.FAILED)
+        logger.exception('Processing failed for video %s', video_id)
+        raise
+    set_video_status(video_id, Video.Status.READY)
