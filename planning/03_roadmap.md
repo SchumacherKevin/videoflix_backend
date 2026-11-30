@@ -52,7 +52,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
 ## M3 – Registrierung & Aktivierung (US1)
 - [x] **3.1** `tokens.py`: `AccountActivationTokenGenerator` mit `is_active` im Hash und eigenem 3-Tage-Timeout (+ Tests inkl. Ablauf)
   → `feat(auth): add one-time activation token generator`
-- [ ] **3.2** `utils.py`: `encode_uid`, `decode_uid_to_user`, `build_frontend_link` (+ Tests)
+- [x] **3.2** `utils.py`: `encode_uid`, `decode_uid_to_user`, `build_frontend_link` (+ Tests)
   → `feat(auth): add uid and frontend link helpers`
 - [ ] **3.3** `RegistrationSerializer` (Duplikat, Passwortgleichheit, Validatoren, allgemeine Fehler)
   → `feat(auth): add registration serializer`
