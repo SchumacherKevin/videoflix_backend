@@ -2,12 +2,14 @@
 
 import pytest
 from rest_framework.response import Response
+from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken
 from rest_framework_simplejwt.tokens import RefreshToken
 
 from auth_app.models import CustomUser
 from auth_app.utils import (
     ACTIVATION_PAGE,
     activate_user,
+    blacklist_refresh_token,
     build_frontend_link,
     decode_uid_to_user,
     delete_auth_cookies,
@@ -98,3 +100,14 @@ def test_get_access_token_from_refresh_returns_access_token(refresh_token):
 @pytest.mark.django_db
 def test_get_access_token_from_refresh_rejects_invalid_token():
     assert get_access_token_from_refresh('not-a-token') is None
+
+
+@pytest.mark.django_db
+def test_blacklist_refresh_token_blacklists_valid_token(refresh_token):
+    assert blacklist_refresh_token(str(refresh_token)) is True
+    assert BlacklistedToken.objects.filter(token__jti=refresh_token['jti']).exists()
+
+
+@pytest.mark.django_db
+def test_blacklist_refresh_token_ignores_invalid_token():
+    assert blacklist_refresh_token('not-a-token') is False

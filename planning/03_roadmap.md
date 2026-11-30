@@ -91,7 +91,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `test(auth): cover token refresh`
 - [x] **4.8** `LogoutView` + URL (Blacklist, Cookies löschen, 400 ohne Cookie)
   → `feat(auth): add logout endpoint with token blacklist`
-- [ ] **4.9** Tests Logout (inkl. Refresh danach → 401)
+- [x] **4.9** Tests Logout (inkl. Refresh danach → 401)
   → `test(auth): cover logout`
 
 ## M5 – Passwort zurücksetzen (US4)
