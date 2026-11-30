@@ -83,7 +83,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(auth): add login serializer`
 - [x] **4.4** `LoginView` + URL (Cookies setzen, Response laut Doku)
   → `feat(auth): add login endpoint`
-- [ ] **4.5** Tests Login (ok, falsches Passwort, inaktiv, unbekannt, Cookies HttpOnly)
+- [x] **4.5** Tests Login (ok, falsches Passwort, inaktiv, unbekannt, Cookies HttpOnly)
   → `test(auth): cover login endpoint`
 - [ ] **4.6** `CookieTokenRefreshView` + URL (400/401/200)
   → `feat(auth): add cookie based token refresh endpoint`
