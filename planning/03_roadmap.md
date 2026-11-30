@@ -79,7 +79,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(auth): authenticate requests via access token cookie`
 - [x] **4.2** `utils.py`: `set_auth_cookies`, `set_access_cookie`, `delete_auth_cookies` (+ Tests)
   → `feat(auth): add auth cookie helpers`
-- [ ] **4.3** `LoginSerializer` (E-Mail/Passwort, inaktiv → allgemeiner Fehler)
+- [x] **4.3** `LoginSerializer` (E-Mail/Passwort, inaktiv → allgemeiner Fehler)
   → `feat(auth): add login serializer`
 - [ ] **4.4** `LoginView` + URL (Cookies setzen, Response laut Doku)
   → `feat(auth): add login endpoint`
