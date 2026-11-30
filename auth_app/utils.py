@@ -6,6 +6,8 @@ from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.utils.encoding import force_bytes, force_str
 from django.utils.http import urlsafe_base64_decode, urlsafe_base64_encode
+from rest_framework_simplejwt.exceptions import TokenError
+from rest_framework_simplejwt.tokens import RefreshToken
 
 ACTIVATION_PAGE = 'pages/auth/activate.html'
 PASSWORD_RESET_PAGE = 'pages/auth/confirm_password.html'
@@ -71,3 +73,11 @@ def delete_auth_cookies(response):
     """Remove both JWT cookies from the client."""
     for name in (settings.ACCESS_TOKEN_COOKIE_NAME, settings.REFRESH_TOKEN_COOKIE_NAME):
         response.delete_cookie(name, samesite=settings.AUTH_COOKIE_SAMESITE)
+
+
+def get_access_token_from_refresh(raw_refresh_token):
+    """Return a new access token for a valid, not blacklisted refresh token."""
+    try:
+        return RefreshToken(raw_refresh_token).access_token
+    except TokenError:
+        return None

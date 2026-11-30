@@ -85,7 +85,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(auth): add login endpoint`
 - [x] **4.5** Tests Login (ok, falsches Passwort, inaktiv, unbekannt, Cookies HttpOnly)
   → `test(auth): cover login endpoint`
-- [ ] **4.6** `CookieTokenRefreshView` + URL (400/401/200)
+- [x] **4.6** `CookieTokenRefreshView` + URL (400/401/200)
   → `feat(auth): add cookie based token refresh endpoint`
 - [ ] **4.7** Tests Refresh
   → `test(auth): cover token refresh`

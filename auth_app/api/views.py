@@ -1,5 +1,6 @@
 """API views for the authentication endpoints."""
 
+from django.conf import settings
 from rest_framework import status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -8,7 +9,14 @@ from rest_framework_simplejwt.tokens import RefreshToken
 
 from auth_app.emails import enqueue_activation_email
 from auth_app.tokens import account_activation_token
-from auth_app.utils import activate_user, decode_uid_to_user, encode_uid, set_auth_cookies
+from auth_app.utils import (
+    activate_user,
+    decode_uid_to_user,
+    encode_uid,
+    get_access_token_from_refresh,
+    set_access_cookie,
+    set_auth_cookies,
+)
 
 from .serializers import GENERIC_ERROR, LoginSerializer, RegistrationSerializer
 
@@ -61,4 +69,23 @@ class LoginView(APIView):
         user_data = {'id': user.id, 'username': user.email}
         response = Response({'detail': 'Login successful', 'user': user_data}, status=status.HTTP_200_OK)
         set_auth_cookies(response, RefreshToken.for_user(user))
+        return response
+
+
+class CookieTokenRefreshView(APIView):
+    """Issue a new access token cookie from the refresh token cookie."""
+
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        """Refresh the access token; 400 without cookie, 401 if invalid."""
+        raw_refresh_token = request.COOKIES.get(settings.REFRESH_TOKEN_COOKIE_NAME)
+        if raw_refresh_token is None:
+            return Response({'detail': 'Refresh token missing.'}, status=status.HTTP_400_BAD_REQUEST)
+        access_token = get_access_token_from_refresh(raw_refresh_token)
+        if access_token is None:
+            return Response({'detail': 'Invalid refresh token.'}, status=status.HTTP_401_UNAUTHORIZED)
+        response = Response({'detail': 'Token refreshed', 'access': str(access_token)}, status=status.HTTP_200_OK)
+        set_access_cookie(response, access_token)
         return response
