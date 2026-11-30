@@ -81,3 +81,12 @@ def get_access_token_from_refresh(raw_refresh_token):
         return RefreshToken(raw_refresh_token).access_token
     except TokenError:
         return None
+
+
+def blacklist_refresh_token(raw_refresh_token):
+    """Blacklist a refresh token; already invalid tokens are ignored."""
+    try:
+        RefreshToken(raw_refresh_token).blacklist()
+    except TokenError:
+        return False
+    return True

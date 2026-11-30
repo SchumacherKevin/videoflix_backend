@@ -11,7 +11,9 @@ from auth_app.emails import enqueue_activation_email
 from auth_app.tokens import account_activation_token
 from auth_app.utils import (
     activate_user,
+    blacklist_refresh_token,
     decode_uid_to_user,
+    delete_auth_cookies,
     encode_uid,
     get_access_token_from_refresh,
     set_access_cookie,
@@ -19,6 +21,9 @@ from auth_app.utils import (
 )
 
 from .serializers import GENERIC_ERROR, LoginSerializer, RegistrationSerializer
+
+REFRESH_TOKEN_MISSING = {'detail': 'Refresh token missing.'}
+LOGOUT_MESSAGE = 'Logout successful! All tokens will be deleted. Refresh token is now invalid.'
 
 
 class RegisterView(APIView):
@@ -82,10 +87,27 @@ class CookieTokenRefreshView(APIView):
         """Refresh the access token; 400 without cookie, 401 if invalid."""
         raw_refresh_token = request.COOKIES.get(settings.REFRESH_TOKEN_COOKIE_NAME)
         if raw_refresh_token is None:
-            return Response({'detail': 'Refresh token missing.'}, status=status.HTTP_400_BAD_REQUEST)
+            return Response(REFRESH_TOKEN_MISSING, status=status.HTTP_400_BAD_REQUEST)
         access_token = get_access_token_from_refresh(raw_refresh_token)
         if access_token is None:
             return Response({'detail': 'Invalid refresh token.'}, status=status.HTTP_401_UNAUTHORIZED)
         response = Response({'detail': 'Token refreshed', 'access': str(access_token)}, status=status.HTTP_200_OK)
         set_access_cookie(response, access_token)
+        return response
+
+
+class LogoutView(APIView):
+    """Log the user out by blacklisting the refresh token and deleting cookies."""
+
+    authentication_classes = []
+    permission_classes = [AllowAny]
+
+    def post(self, request):
+        """Invalidate the refresh token and remove both JWT cookies."""
+        raw_refresh_token = request.COOKIES.get(settings.REFRESH_TOKEN_COOKIE_NAME)
+        if raw_refresh_token is None:
+            return Response(REFRESH_TOKEN_MISSING, status=status.HTTP_400_BAD_REQUEST)
+        blacklist_refresh_token(raw_refresh_token)
+        response = Response({'detail': LOGOUT_MESSAGE}, status=status.HTTP_200_OK)
+        delete_auth_cookies(response)
         return response
