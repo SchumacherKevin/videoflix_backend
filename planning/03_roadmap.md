@@ -46,7 +46,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat: serve thumbnails independent of debug mode`
 - [x] **2.6** pytest einrichten (`pytest.ini`, `conftest.py` mit `api_client`- und `user`-Fixtures), Smoke-Test
   → `test: set up pytest with django`
-- [ ] **2.7** flake8-Konfiguration (`setup.cfg`, max-line-length, Excludes)
+- [x] **2.7** flake8-Konfiguration (`setup.cfg`, max-line-length, Excludes)
   → `chore: add flake8 config`
 
 ## M3 – Registrierung & Aktivierung (US1)
