@@ -62,7 +62,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(auth): add inline logo for emails`
 - [x] **3.5** E-Mail-Templates `activation.html`/`.txt` nach Designvorlage (inline CSS, responsive)
   → `feat(auth): add activation email templates`
-- [ ] **3.6** `emails.py`: `send_activation_email(user_id, uidb64, token)` (render + `EmailMultiAlternatives`)
+- [x] **3.6** `emails.py`: `send_activation_email(user_id, uidb64, token)` (render + `EmailMultiAlternatives`)
   → `feat(auth): add activation email sender`
 - [ ] **3.7** `RegisterView` + URL, Enqueue per RQ nach Commit, 201-Response
   → `feat(auth): add register endpoint`

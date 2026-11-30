@@ -3,8 +3,16 @@
 from email.mime.image import MIMEImage
 from pathlib import Path
 
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.core.mail import EmailMultiAlternatives
+from django.template.loader import render_to_string
+
+from .utils import ACTIVATION_PAGE, build_frontend_link
+
 LOGO_PATH = Path(__file__).resolve().parent / 'assets' / 'logo.png'
 LOGO_CID = 'logo'
+TEMPLATE_DIR = 'auth_app/emails'
 
 
 def attach_inline_logo(message):
@@ -15,3 +23,29 @@ def attach_inline_logo(message):
     message.mixed_subtype = 'related'
     message.attach(logo)
     return message
+
+
+def build_email(subject, template_name, context, recipient):
+    """Render the text and HTML template into an email with inline logo."""
+    text_body = render_to_string(f'{TEMPLATE_DIR}/{template_name}.txt', context)
+    html_body = render_to_string(f'{TEMPLATE_DIR}/{template_name}.html', context)
+    message = EmailMultiAlternatives(subject, text_body, settings.DEFAULT_FROM_EMAIL, [recipient])
+    message.attach_alternative(html_body, 'text/html')
+    return attach_inline_logo(message)
+
+
+def get_user_name(user):
+    """Return the local part of the email address as display name."""
+    return user.email.split('@')[0]
+
+
+def send_activation_email(user_id, uidb64, token):
+    """Send the account activation email to the given user (RQ job)."""
+    user = get_user_model().objects.filter(pk=user_id).first()
+    if user is None:
+        return
+    context = {
+        'user_name': get_user_name(user),
+        'activation_link': build_frontend_link(ACTIVATION_PAGE, uidb64, token),
+    }
+    build_email('Confirm your email', 'activation', context, user.email).send()
