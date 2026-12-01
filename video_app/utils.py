@@ -3,9 +3,11 @@
 import re
 import shutil
 import subprocess
+import time
 from pathlib import Path
 
 from django.conf import settings
+from django.core.cache import cache
 from django.core.files.storage import default_storage
 from django.http import Http404
 
@@ -22,6 +24,9 @@ HLS_OUTPUT_OPTIONS = [
     '-hls_playlist_type', 'vod',
 ]
 THUMBNAIL_DIR = 'videos/thumbnails'
+VIDEO_LIST_CACHE_PREFIX = 'video_list'
+VIDEO_LIST_VERSION_KEY = 'video_list_version'
+VIDEO_LIST_CACHE_TIMEOUT = 900
 THUMBNAIL_OPTIONS = ['-frames:v', '1', '-vf', 'scale=640:-2']
 
 
@@ -118,3 +123,13 @@ def get_hls_segment(video_id, resolution, segment):
     if not SEGMENT_NAME_REGEX.match(segment):
         raise Http404('Invalid segment name.')
     return get_hls_file(video_id, resolution, segment)
+
+
+def get_video_list_cache_key(host):
+    """Return the cache key of the video list for a host and the current version.
+
+    The host is part of the key because the thumbnail URLs are absolute. The
+    version changes on every invalidation, which drops all hosts at once.
+    """
+    version = cache.get_or_set(VIDEO_LIST_VERSION_KEY, time.time_ns, None)
+    return f'{VIDEO_LIST_CACHE_PREFIX}:{version}:{host}'

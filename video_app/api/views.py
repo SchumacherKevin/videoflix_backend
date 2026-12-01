@@ -1,13 +1,21 @@
 """API views for the video endpoints."""
 
+from django.core.cache import cache
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404
 from rest_framework import generics
+from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from video_app.models import Video
 
-from video_app.utils import PLAYLIST_NAME, get_hls_file, get_hls_segment
+from video_app.utils import (
+    PLAYLIST_NAME,
+    VIDEO_LIST_CACHE_TIMEOUT,
+    get_hls_file,
+    get_hls_segment,
+    get_video_list_cache_key,
+)
 
 from .serializers import VideoListSerializer
 
@@ -24,6 +32,15 @@ class VideoListView(generics.ListAPIView):
     def get_queryset(self):
         """Return only videos whose HLS conversion has finished."""
         return Video.objects.filter(status=Video.Status.READY).select_related('category')
+
+    def list(self, request, *args, **kwargs):
+        """Return the video list from the cache, serializing it on a cache miss."""
+        cache_key = get_video_list_cache_key(request.get_host())
+        data = cache.get(cache_key)
+        if data is None:
+            data = self.get_serializer(self.get_queryset(), many=True).data
+            cache.set(cache_key, data, VIDEO_LIST_CACHE_TIMEOUT)
+        return Response(data)
 
 
 class HlsPlaylistView(APIView):

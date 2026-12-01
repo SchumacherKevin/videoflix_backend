@@ -108,9 +108,10 @@ media/videos/hls/<id>/<res>/000.ts, 001.ts, …
 - URL: `path("video/<int:movie_id>/<str:resolution>/<str:segment>/")` **und** `path(".../<str:segment>")`; `index.m3u8`-Route **vor** der Segment-Route.
 
 ### Caching (Redis)
-- Video-Liste (serialisierte Daten) unter Key `video_list` cachen (z. B. 15 min).
-- Invalidierung bei Video save/delete und bei Status-Änderung im Task.
-- Tests: `LocMemCache` über Test-Settings/Fixture.
+- Video-Liste (serialisierte Daten) 15 min cachen. Key: `video_list:<version>:<host>` – der Host gehört dazu, weil `thumbnail_url` absolut ist.
+- Invalidierung über Versionszähler `video_list_version` (Zeitstempel in ns): neue Version = alle Hosts auf einmal ungültig. `delete_pattern` gibt es nur bei django-redis, der Zähler funktioniert mit jedem Cache-Backend.
+- Invalidierung bei Video save/delete, Kategorie save/delete und Status-Änderung im Task.
+- Tests: autouse-Fixture in `conftest.py` stellt auf `LocMemCache` um und leert den Cache je Test.
 
 ### Thumbnails ausliefern
 - `thumbnail_url = request.build_absolute_uri(video.thumbnail.url)`.

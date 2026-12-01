@@ -158,7 +158,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `test(video): cover hls streaming endpoints`
 
 ## M9 – Caching (Redis)
-- [ ] **9.1** Video-Liste cachen (`utils.get_cached_video_list` / Cache-Key-Konstante)
+- [x] **9.1** Video-Liste cachen (`utils.get_cached_video_list` / Cache-Key-Konstante)
   → `feat(video): cache video list in redis`
 - [ ] **9.2** Invalidierung in Signals und nach Statuswechsel im Task
   → `feat(video): invalidate video list cache on changes`
