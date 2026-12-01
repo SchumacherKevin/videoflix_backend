@@ -152,7 +152,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `test(video): cover video list endpoint`
 - [x] **8.4** `HlsPlaylistView` + URL (Validierung, Content-Type, 404)
   → `feat(video): add hls playlist endpoint`
-- [ ] **8.5** `HlsSegmentView` + URLs mit/ohne Slash
+- [x] **8.5** `HlsSegmentView` + URLs mit/ohne Slash
   → `feat(video): add hls segment endpoint`
 - [ ] **8.6** Tests Streaming (ok, falsche Auflösung, ungültiges Segment, Path Traversal, nicht `ready`, 401)
   → `test(video): cover hls streaming endpoints`

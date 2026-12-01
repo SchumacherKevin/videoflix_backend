@@ -7,11 +7,12 @@ from rest_framework.views import APIView
 
 from video_app.models import Video
 
-from video_app.utils import PLAYLIST_NAME, get_hls_file
+from video_app.utils import PLAYLIST_NAME, get_hls_file, get_hls_segment
 
 from .serializers import VideoListSerializer
 
 PLAYLIST_CONTENT_TYPE = 'application/vnd.apple.mpegurl'
+SEGMENT_CONTENT_TYPE = 'video/MP2T'
 
 
 class VideoListView(generics.ListAPIView):
@@ -33,3 +34,13 @@ class HlsPlaylistView(APIView):
         get_object_or_404(Video, pk=movie_id, status=Video.Status.READY)
         playlist = get_hls_file(movie_id, resolution, PLAYLIST_NAME)
         return FileResponse(playlist.open('rb'), content_type=PLAYLIST_CONTENT_TYPE)
+
+
+class HlsSegmentView(APIView):
+    """Serve a single HLS segment of one resolution of a processed video."""
+
+    def get(self, request, movie_id, resolution, segment):
+        """Return the .ts segment or 404 if video, rendition or segment is missing."""
+        get_object_or_404(Video, pk=movie_id, status=Video.Status.READY)
+        segment_path = get_hls_segment(movie_id, resolution, segment)
+        return FileResponse(segment_path.open('rb'), content_type=SEGMENT_CONTENT_TYPE)

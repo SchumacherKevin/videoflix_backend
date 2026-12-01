@@ -1,5 +1,6 @@
 """Helper functions for the HLS video pipeline."""
 
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -11,6 +12,7 @@ from django.http import Http404
 RESOLUTIONS = {'480p': 480, '720p': 720, '1080p': 1080}
 PLAYLIST_NAME = 'index.m3u8'
 SEGMENT_PATTERN = '%03d.ts'
+SEGMENT_NAME_REGEX = re.compile(r'^\d{3,}\.ts$')
 HLS_ENCODING_OPTIONS = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '23', '-c:a', 'aac', '-b:a', '128k']
 SEGMENT_SECONDS = 6
 # Keyframes at every segment boundary, otherwise HLS can only cut every ~10 s.
@@ -109,3 +111,10 @@ def get_hls_file(video_id, resolution, filename):
     if not path.is_file():
         raise Http404('File not found.')
     return path
+
+
+def get_hls_segment(video_id, resolution, segment):
+    """Return an existing HLS segment such as ``000.ts``, or raise Http404."""
+    if not SEGMENT_NAME_REGEX.match(segment):
+        raise Http404('Invalid segment name.')
+    return get_hls_file(video_id, resolution, segment)
