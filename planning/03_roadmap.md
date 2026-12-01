@@ -177,7 +177,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `style: fix pep8 findings`
 - [x] **11.3** Docstrings für alle Module, Klassen, Funktionen
   → `docs: add docstrings`
-- [ ] **11.4** Coverage-Report prüfen (≥ 80 %), Lücken schließen
+- [x] **11.4** Coverage-Report prüfen (≥ 80 %), Lücken schließen
   → `test: increase coverage`
 - [ ] **11.5** `README.md` (Features, Tech-Stack, Setup mit Docker, Env-Variablen, Endpoints, Tests, Video-Upload)
   → `docs: add project readme`

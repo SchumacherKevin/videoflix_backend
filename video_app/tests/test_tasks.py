@@ -20,6 +20,7 @@ def fake_ffmpeg(output_on_calls=(1,)):
     calls = []
 
     def run(command, **kwargs):
+        """Record the call and create the output file when requested."""
         calls.append(command)
         if len(calls) in output_on_calls:
             Path(command[-1]).write_bytes(b'jpg')
@@ -29,6 +30,7 @@ def fake_ffmpeg(output_on_calls=(1,)):
 def record_status_during(video_id, statuses):
     """Return a step replacement that records the video status while it runs."""
     def step(*args):
+        """Remember the status the video has while this step runs."""
         statuses.append(Video.objects.get(pk=video_id).status)
     return step
 
