@@ -154,7 +154,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(video): add hls playlist endpoint`
 - [x] **8.5** `HlsSegmentView` + URLs mit/ohne Slash
   → `feat(video): add hls segment endpoint`
-- [ ] **8.6** Tests Streaming (ok, falsche Auflösung, ungültiges Segment, Path Traversal, nicht `ready`, 401)
+- [x] **8.6** Tests Streaming (ok, falsche Auflösung, ungültiges Segment, Path Traversal, nicht `ready`, 401)
   → `test(video): cover hls streaming endpoints`
 
 ## M9 – Caching (Redis)

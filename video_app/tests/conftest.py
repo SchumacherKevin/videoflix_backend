@@ -4,6 +4,7 @@ from unittest.mock import patch
 
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
+from rest_framework_simplejwt.tokens import AccessToken
 
 from video_app.models import Category, Video
 
@@ -37,3 +38,10 @@ def make_video(category):
             title=title, description='Description', category=category, video_file=upload, **fields,
         )
     return create
+
+
+@pytest.fixture
+def auth_client(api_client, user):
+    """Return an API client carrying a valid access token cookie, like after login."""
+    api_client.cookies['access_token'] = str(AccessToken.for_user(user))
+    return api_client

@@ -1,10 +1,15 @@
 """Tests for the video_app helper functions."""
 
+import pytest
+from django.http import Http404
+
 from video_app.utils import (
     RESOLUTIONS,
     build_hls_command,
     build_thumbnail_command,
     delete_stored_file,
+    get_hls_file,
+    get_hls_segment,
     get_hls_dir,
     get_playlist_path,
     get_resolution_dir,
@@ -67,3 +72,22 @@ def test_delete_stored_file_removes_existing_file(media_root):
 def test_delete_stored_file_ignores_missing_or_empty_names():
     delete_stored_file('videos/originals/missing.mp4')
     delete_stored_file('')
+
+
+def test_get_hls_file_returns_existing_file(media_root):
+    playlist = media_root / 'videos' / 'hls' / '1' / '480p' / 'index.m3u8'
+    playlist.parent.mkdir(parents=True)
+    playlist.write_text('#EXTM3U')
+    assert get_hls_file(1, '480p', 'index.m3u8') == playlist
+
+
+@pytest.mark.parametrize('resolution, filename', [('4k', 'index.m3u8'), ('480p', 'index.m3u8')])
+def test_get_hls_file_raises_404(resolution, filename):
+    with pytest.raises(Http404):
+        get_hls_file(1, resolution, filename)
+
+
+@pytest.mark.parametrize('segment', ['../index.m3u8', '000.mp4', 'a.ts'])
+def test_get_hls_segment_rejects_invalid_names(segment):
+    with pytest.raises(Http404):
+        get_hls_segment(1, '480p', segment)
