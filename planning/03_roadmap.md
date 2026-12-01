@@ -160,7 +160,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
 ## M9 – Caching (Redis)
 - [x] **9.1** Video-Liste cachen (`utils.get_cached_video_list` / Cache-Key-Konstante)
   → `feat(video): cache video list in redis`
-- [ ] **9.2** Invalidierung in Signals und nach Statuswechsel im Task
+- [x] **9.2** Invalidierung in Signals und nach Statuswechsel im Task
   → `feat(video): invalidate video list cache on changes`
 - [ ] **9.3** Tests Caching (LocMemCache)
   → `test(video): cover video list caching`

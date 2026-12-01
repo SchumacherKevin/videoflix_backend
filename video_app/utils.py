@@ -133,3 +133,8 @@ def get_video_list_cache_key(host):
     """
     version = cache.get_or_set(VIDEO_LIST_VERSION_KEY, time.time_ns, None)
     return f'{VIDEO_LIST_CACHE_PREFIX}:{version}:{host}'
+
+
+def invalidate_video_list_cache():
+    """Make every cached video list stale by switching to a new version."""
+    cache.set(VIDEO_LIST_VERSION_KEY, time.time_ns(), None)

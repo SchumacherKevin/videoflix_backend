@@ -6,6 +6,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from video_app.models import Video
 from video_app.signals import get_replaced_files
 from video_app.tasks import PROCESSING_TIMEOUT, process_video
+from video_app.utils import delete_video_files
 
 
 def create_processed_files(video, media_root):
@@ -41,7 +42,7 @@ def test_saving_existing_video_does_not_queue_again(make_video, mock_enqueue, dj
 def test_processing_is_not_queued_before_commit(make_video, mock_enqueue, django_capture_on_commit_callbacks):
     with django_capture_on_commit_callbacks(execute=False) as callbacks:
         make_video()
-    assert len(callbacks) == 1
+    assert any(getattr(callback, 'args', ())[:1] == (process_video,) for callback in callbacks)
     mock_enqueue.assert_not_called()
 
 
@@ -117,5 +118,5 @@ def test_files_survive_when_deletion_is_not_committed(make_video, media_root, dj
     original = media_root / video.video_file.name
     with django_capture_on_commit_callbacks(execute=False) as callbacks:
         video.delete()
-    assert len(callbacks) == 1
+    assert any(getattr(callback, 'func', None) is delete_video_files for callback in callbacks)
     assert original.exists()

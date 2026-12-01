@@ -14,6 +14,7 @@ from .utils import (
     get_resolution_dir,
     get_thumbnail_name,
     get_thumbnail_path,
+    invalidate_video_list_cache,
     run_ffmpeg,
 )
 
@@ -23,11 +24,17 @@ logger = logging.getLogger(__name__)
 PROCESSING_TIMEOUT = 3600
 
 
+def update_video(video_id, **fields):
+    """Update fields without model signals and refresh the cached video list."""
+    Video.objects.filter(pk=video_id).update(**fields)
+    invalidate_video_list_cache()
+
+
 def generate_thumbnail(video_id):
     """Create a JPEG thumbnail from the uploaded video and store it on the video."""
     video = Video.objects.get(pk=video_id)
     create_thumbnail_file(video.video_file.path, get_thumbnail_path(video_id))
-    Video.objects.filter(pk=video_id).update(thumbnail=get_thumbnail_name(video_id))
+    update_video(video_id, thumbnail=get_thumbnail_name(video_id))
     logger.info('Thumbnail created for video %s', video_id)
 
 
@@ -42,7 +49,7 @@ def convert_to_hls(video_id, resolution):
 
 def set_video_status(video_id, status):
     """Store a new processing status without triggering model signals."""
-    Video.objects.filter(pk=video_id).update(status=status)
+    update_video(video_id, status=status)
 
 
 def run_processing_steps(video_id):
