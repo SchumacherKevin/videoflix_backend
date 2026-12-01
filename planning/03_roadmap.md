@@ -162,7 +162,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(video): cache video list in redis`
 - [x] **9.2** Invalidierung in Signals und nach Statuswechsel im Task
   → `feat(video): invalidate video list cache on changes`
-- [ ] **9.3** Tests Caching (LocMemCache)
+- [x] **9.3** Tests Caching (LocMemCache)
   → `test(video): cover video list caching`
 
 ## M10 – End-to-End mit Frontend
