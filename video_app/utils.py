@@ -6,6 +6,7 @@ from pathlib import Path
 
 from django.conf import settings
 from django.core.files.storage import default_storage
+from django.http import Http404
 
 RESOLUTIONS = {'480p': 480, '720p': 720, '1080p': 1080}
 PLAYLIST_NAME = 'index.m3u8'
@@ -98,3 +99,13 @@ def delete_video_files(video_id, file_names):
     shutil.rmtree(get_hls_dir(video_id), ignore_errors=True)
     for name in file_names:
         delete_stored_file(name)
+
+
+def get_hls_file(video_id, resolution, filename):
+    """Return an existing HLS file of a video, or raise Http404."""
+    if resolution not in RESOLUTIONS:
+        raise Http404('Unknown resolution.')
+    path = get_segment_path(video_id, resolution, filename)
+    if not path.is_file():
+        raise Http404('File not found.')
+    return path

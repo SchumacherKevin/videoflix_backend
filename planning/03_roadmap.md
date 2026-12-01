@@ -150,7 +150,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `feat(video): add video list endpoint`
 - [x] **8.3** Tests Liste (401 ohne Cookie, Filter, Reihenfolge, Felder)
   → `test(video): cover video list endpoint`
-- [ ] **8.4** `HlsPlaylistView` + URL (Validierung, Content-Type, 404)
+- [x] **8.4** `HlsPlaylistView` + URL (Validierung, Content-Type, 404)
   → `feat(video): add hls playlist endpoint`
 - [ ] **8.5** `HlsSegmentView` + URLs mit/ohne Slash
   → `feat(video): add hls segment endpoint`
