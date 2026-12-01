@@ -179,7 +179,7 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `docs: add docstrings`
 - [x] **11.4** Coverage-Report prüfen (≥ 80 %), Lücken schließen
   → `test: increase coverage`
-- [ ] **11.5** `README.md` (Features, Tech-Stack, Setup mit Docker, Env-Variablen, Endpoints, Tests, Video-Upload)
+- [x] **11.5** `README.md` (Features, Tech-Stack, Setup mit Docker, Env-Variablen, Endpoints, Tests, Video-Upload)
   → `docs: add project readme`
 - [ ] **11.6** `requirements.txt` final prüfen (`pip list --not-required`)
   → `chore: update requirements`
