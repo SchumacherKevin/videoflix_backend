@@ -1,6 +1,6 @@
 # Decision Log
 
-Stand: 29.11.2026 – Ergebnis der Planungs-Interviews (Runde 1: D01–D11, Runde 2: D12–D23).
+Stand: 01.12.2026 – Planungs-Interviews (Runde 1: D01–D11, Runde 2: D12–D23) und Entscheidungen aus der Umsetzung (D24–D34).
 
 | # | Thema | Entscheidung | Begründung |
 | :-- | :--- | :--- | :--- |
@@ -27,6 +27,21 @@ Stand: 29.11.2026 – Ergebnis der Planungs-Interviews (Runde 1: D01–D11, Rund
 | D21 | SMTP in Dev | **Mailtrap Sandbox** (`sandbox.smtp.mailtrap.io`, Port 2525 oder 587, TLS) | Mails abfangen und Design prüfen; Zugangsdaten nur in `.env` |
 | D22 | Link-Gültigkeit | Aktivierung **3 Tage**, Passwort-Reset **1 Stunde** (`PASSWORD_RESET_TIMEOUT = 3600`; Aktivierungs-Generator mit eigenem Timeout) | Reset ist sicherheitskritischer |
 | D23 | Rate Limits | **Keine** Drosselung | Laut Doku „No limit“ |
+
+## Entscheidungen aus der Umsetzung
+| # | Thema | Entscheidung | Begründung |
+| :-- | :--- | :--- | :--- |
+| D24 | Static-Files | `STORAGES['staticfiles']` mit WhiteNoise statt `STATICFILES_STORAGE` | `STATICFILES_STORAGE` wird ab Django 5.1 ignoriert |
+| D25 | Thumbnail-Route | `document_root` zeigt direkt auf `media/videos/thumbnails/` | Mit `MEDIA_ROOT` als Root war per `../` jede Media-Datei erreichbar |
+| D26 | Aktivierungs-Token | Eigenes `check_token` (aufgeteilt in kleine Methoden) mit `ACTIVATION_TOKEN_TIMEOUT` | Django 5.2 liest in `check_token` fest `PASSWORD_RESET_TIMEOUT` |
+| D27 | Reset-Mail-Text | „valid for 1 hour“ statt „24 hours“ aus der Designvorlage | Text muss zur tatsächlichen Gültigkeit (D22) passen |
+| D28 | HLS-Segmente | Keyframes alle 6 s erzwungen (`-force_key_frames`) | Ohne: x264-Keyframes nur ~alle 10 s → Segmente länger als `-hls_time` |
+| D29 | Thumbnail | Bild bei Sekunde 1, Fallback auf das erste Bild | Bei Videos < 1 s liefert FFmpeg Exit-Code 0, aber keine Datei |
+| D30 | Status-/Thumbnail-Updates | Per `update()` ohne Signals, mit expliziter Cache-Invalidierung (`update_video`) | Kein erneutes Auslösen der Verarbeitung durch `post_save` |
+| D31 | Cache-Key | `video_list:<version>:<host>`, Invalidierung über Versionszähler (Zeitstempel) | `thumbnail_url` ist absolut; `delete_pattern` gibt es nur bei django-redis |
+| D32 | RQ-Timeout | `PROCESSING_TIMEOUT = 3600` s pro Verarbeitungs-Job | RQ-Default 900 s reicht für längere Videos in drei Auflösungen nicht |
+| D33 | Tests | autouse-Fixtures: `LocMemCache`, `StaticFilesStorage`, temporäres `MEDIA_ROOT`, RQ-`enqueue` gemockt | Tests laufen ohne Redis und ohne `collectstatic`, keine Dateien im Projekt |
+| D34 | requirements.txt | Ohne Backports für Python < 3.11 (`async-timeout`, `exceptiongroup`, `tomli`) | Docker nutzt Python 3.12; pip zieht sie bei Bedarf automatisch nach |
 
 ## Aus dem Frontend abgeleitete (nicht verhandelbare) Punkte
 | # | Punkt | Konsequenz |

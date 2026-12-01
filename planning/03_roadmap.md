@@ -184,5 +184,5 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
 - [x] **11.6** `requirements.txt` final prüfen (`pip list --not-required`)
   → `chore: update requirements`
 - [ ] **11.7** Frischer Klon in leeren Ordner → `.env` aus Template → `docker compose up --build` → alles läuft *(kein Commit)*
-- [ ] **11.8** Planungsdateien final aktualisieren (alle Checkboxen, Entscheidungen) – Ordner bleibt im Repo (D14)
+- [x] **11.8** Planungsdateien final aktualisieren (alle Checkboxen, Entscheidungen) – Ordner bleibt im Repo (D14)
   → `docs: finalize planning`

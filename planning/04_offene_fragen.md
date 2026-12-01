@@ -18,4 +18,13 @@ Alle Fragen aus Runde 1 und 2 sind entschieden → siehe [00_entscheidungen.md](
 | Q12 | Rate Limits | D23 – keine |
 
 ## Neue offene Fragen
-_Hier werden Fragen ergänzt, die während der Umsetzung auftauchen._
+Keine offenen Fragen zur Umsetzung – Entscheidungen aus der Umsetzung stehen als D24–D34 in `00_entscheidungen.md`.
+
+### Offene manuelle Abnahmeschritte (Docker)
+| Schritt | Inhalt |
+| :-- | :-- |
+| 0.7 / 1.4 | `.env` befüllen, erster `docker compose up --build`, Admin-Login |
+| 3.11 | Registrierung im Frontend, Mail in Mailtrap prüfen, Aktivierungslink |
+| 7.11 | Kurzclip im Admin hochladen, Status bis `ready`, HLS-Ordner prüfen |
+| 10.1 | Alle User Stories im Frontend durchklicken |
+| 11.7 | Frischer Klon → `.env` → `docker compose up --build` → `docker compose exec web pytest --cov` |
