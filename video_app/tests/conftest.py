@@ -33,6 +33,7 @@ def category(db):
 def make_video(category):
     """Return a factory that creates saved videos with a small dummy file."""
     def create(title='Movie Title', **fields):
+        """Create a video in the test category with a small dummy upload."""
         upload = SimpleUploadedFile('clip.mp4', b'data', content_type='video/mp4')
         return Video.objects.create(
             title=title, description='Description', category=category, video_file=upload, **fields,

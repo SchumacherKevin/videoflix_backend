@@ -171,11 +171,11 @@ Jeder Schritt: umsetzen → kurz prüfen → `git add` → `git commit -m "<Mess
   → `fix(<scope>): …`
 
 ## M11 – Qualität & Abgabe
-- [ ] **11.1** Alle Funktionen ≤ 14 Zeilen prüfen, ggf. aufteilen
+- [x] **11.1** Alle Funktionen ≤ 14 Zeilen prüfen, ggf. aufteilen
   → `refactor: split functions exceeding 14 lines`
-- [ ] **11.2** flake8 sauber, ungenutzte Imports/Variablen entfernen
+- [x] **11.2** flake8 sauber, ungenutzte Imports/Variablen entfernen
   → `style: fix pep8 findings`
-- [ ] **11.3** Docstrings für alle Module, Klassen, Funktionen
+- [x] **11.3** Docstrings für alle Module, Klassen, Funktionen
   → `docs: add docstrings`
 - [ ] **11.4** Coverage-Report prüfen (≥ 80 %), Lücken schließen
   → `test: increase coverage`
